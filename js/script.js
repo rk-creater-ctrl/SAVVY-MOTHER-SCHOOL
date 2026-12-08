@@ -650,7 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterBtns = document.querySelectorAll(".filter-btn");
   const galleryItems = document.querySelectorAll(".gallery-page-item");
 
-  if (filterBtns.length && galleryItems.length) {
+  if (galleryItems.length && !document.getElementById("campusViewer")) {
     // Inject Lightbox Modal if not present
     if (!document.getElementById("galleryLightbox")) {
       const lbHTML = `
@@ -714,8 +714,8 @@ document.addEventListener("DOMContentLoaded", () => {
       currentIndex = (index + currentVisibleItems.length) % currentVisibleItems.length;
       const targetItem = currentVisibleItems[currentIndex];
       const img = targetItem.querySelector("img");
-      const title = targetItem.dataset.title || targetItem.querySelector("h3")?.textContent || "Gallery Photo";
-      const cat = targetItem.dataset.category || "Moment";
+      const title = targetItem.dataset.title || targetItem.querySelector("h3, span")?.textContent || "Gallery Photo";
+      const cat = targetItem.dataset.category || targetItem.querySelector("small")?.textContent || "Moment";
 
       lbImg.src = img.src;
       lbImg.alt = img.alt || title;
