@@ -12,7 +12,7 @@
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="images/logo-web.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=42.0">
+  <link rel="stylesheet" href="css/style.css?v=43.0">
 </head>
 <body class="inner-page page-social-media">
 
@@ -32,12 +32,12 @@
 
       <!-- ABOUT DROPDOWN -->
       <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle" type="button">
-          About <i class="fa-solid fa-chevron-down nav-chev"></i>
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
+          About <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
         <div class="nav-dropdown-menu">
           <a href="about/school.html">Our School</a>
-          <a href="about/campus.html">Campus &amp; Facilities</a>
+          <a href="about/campus.html">Campus Overview</a>
           <a href="about/faculty.html">Faculty &amp; Leadership</a>
           <a href="about/director.html">Director's Message</a>
           <a href="about/principal.html">Principal's Message</a>
@@ -48,104 +48,121 @@
 
       <!-- ACADEMICS DROPDOWN -->
       <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle" type="button">
-          Academics <i class="fa-solid fa-chevron-down nav-chev"></i>
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
+          Academics <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
         <div class="nav-dropdown-menu">
-          <a href="academics/pre-primary.html">Pre-Primary (Nursery - UKG)</a>
-          <a href="academics/primary.html">Primary School (Class 1st - 5th)</a>
-          <a href="academics/middle.html">Middle School (Class 6th - 8th)</a>
+          <a href="academics.html">Academic Overview</a>
+          <a href="academics/pre-primary.html">Pre-Primary (Nursery – UKG)</a>
+          <a href="academics/primary.html">Primary School (Class 1st – 5th)</a>
+          <a href="academics/middle.html">Middle School (Class 6th – 8th)</a>
           <a href="academics/secondary.html">Secondary School (Class 9th &amp; 10th)</a>
           <a href="academics/senior-secondary.html">Senior Secondary (Class 11th &amp; 12th)</a>
         </div>
       </div>
 
-      <!-- FACILITIES DROPDOWN -->
+      <!-- CAMPUS DROPDOWN -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
-          Facilities <i class="fa-solid fa-chevron-down nav-chev"></i>
+          Campus <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
         <div class="nav-dropdown-menu">
+          <a href="about/campus.html">Campus &amp; Infrastructure</a>
           <a href="facilities.html">Campus Facilities</a>
           <a href="transport.html">Transport &amp; GPS Safety</a>
+          <a href="gallery.html">School Gallery</a>
         </div>
       </div>
 
-      <!-- EVENTS DROPDOWN -->
+      <!-- LIFE AT SCHOOL MEGA DROPDOWN -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
-          Events <i class="fa-solid fa-chevron-down nav-chev"></i>
+          Life at School <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
-        <div class="nav-dropdown-menu nav-dropdown-events">
-          <a href="events.html" class="nav-events-all">
-            <span class="nav-event-icon">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
+        <div class="nav-dropdown-menu nav-dropdown-life">
+          <a href="events.html" class="nav-life-banner">
+            <span class="nav-event-icon" aria-hidden="true">
+              <i class="fa-solid fa-calendar-days"></i>
             </span>
             <span class="nav-events-all-text">
-              <strong>All Events &amp; Celebrations</strong>
-              <small>Annual Calendar &amp; Full Directory</small>
+              <strong>Life at Savvy Mother</strong>
+              <small>Celebrations, Co-Curriculars &amp; Campus Experiences</small>
             </span>
-            <span class="nav-events-all-arrow">&#x203A;</span>
+            <span class="nav-events-all-arrow" aria-hidden="true">&#x203A;</span>
           </a>
 
-          <div class="nav-events-grid">
-            <a href="events/republic-day.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-landmark-flag"></i></span>
-              <span class="nav-event-title">Republic Day</span>
-            </a>
-            <a href="events/childrens-day.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-child-reaching"></i></span>
-              <span class="nav-event-title">Children's Day</span>
-            </a>
-            <a href="events/holi.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-palette"></i></span>
-              <span class="nav-event-title">Holi Celebration</span>
-            </a>
-            <a href="events/diwali.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-fire-flame-curved"></i></span>
-              <span class="nav-event-title">Diwali Celebration</span>
-            </a>
-            <a href="events/rangoli-competition.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-dharmachakra"></i></span>
-              <span class="nav-event-title">Rangoli Competition</span>
-            </a>
-            <a href="events/basant-panchami.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-book-bookmark"></i></span>
-              <span class="nav-event-title">Basant Panchami</span>
-            </a>
-            <a href="events/yoga-day.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-spa"></i></span>
-              <span class="nav-event-title">International Yoga Day</span>
-            </a>
-            <a href="events/sports-day.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-trophy"></i></span>
-              <span class="nav-event-title">Sports Day</span>
-            </a>
-            <a href="events/van-mahotsav.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-tree"></i></span>
-              <span class="nav-event-title">Van Mahotsav</span>
-            </a>
-            <a href="events/educational-tour.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-mountain-sun"></i></span>
-              <span class="nav-event-title">Educational Tour</span>
-            </a>
-            <a href="events/health-checkup.html" class="nav-event-item">
-              <span class="nav-event-icon"><i class="fa-solid fa-heart-pulse"></i></span>
-              <span class="nav-event-title">Health Check-up Camp</span>
-            </a>
+          <div class="nav-life-grid">
+            <div class="nav-life-col">
+              <div class="nav-life-col-title">Events &amp; Celebrations</div>
+              <a href="events.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                <span class="nav-event-title">All Events &amp; Celebrations</span>
+              </a>
+              <a href="events/republic-day.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-landmark-flag"></i></span>
+                <span class="nav-event-title">Republic Day</span>
+              </a>
+              <a href="events/childrens-day.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-child-reaching"></i></span>
+                <span class="nav-event-title">Children's Day</span>
+              </a>
+              <a href="events/holi.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-palette"></i></span>
+                <span class="nav-event-title">Holi Celebration</span>
+              </a>
+              <a href="events/diwali.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-fire-flame-curved"></i></span>
+                <span class="nav-event-title">Diwali Celebration</span>
+              </a>
+              <a href="events/rangoli-competition.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-dharmachakra"></i></span>
+                <span class="nav-event-title">Rangoli Competition</span>
+              </a>
+              <a href="events/basant-panchami.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+                <span class="nav-event-title">Basant Panchami</span>
+              </a>
+              <a href="events/yoga-day.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-spa"></i></span>
+                <span class="nav-event-title">International Yoga Day</span>
+              </a>
+            </div>
+
+            <div class="nav-life-col">
+              <div class="nav-life-col-title">Activities &amp; Experiences</div>
+              <a href="events/sports-day.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-trophy"></i></span>
+                <span class="nav-event-title">Sports Day</span>
+              </a>
+              <a href="events/van-mahotsav.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-tree"></i></span>
+                <span class="nav-event-title">Van Mahotsav</span>
+              </a>
+              <a href="events/educational-tour.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                <span class="nav-event-title">Educational Tour</span>
+              </a>
+              <a href="events/health-checkup.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                <span class="nav-event-title">Health Check-up Camp</span>
+              </a>
+              <a href="social-media.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-play-circle"></i></span>
+                <span class="nav-event-title">Social Media Connect</span>
+              </a>
+              <a href="gallery.html" class="nav-event-item">
+                <span class="nav-event-icon"><i class="fa-solid fa-images"></i></span>
+                <span class="nav-event-title">Photo Gallery</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- ADMISSIONS DROPDOWN -->
       <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle" type="button">
-          Admissions <i class="fa-solid fa-chevron-down nav-chev"></i>
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
+          Admissions <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
         <div class="nav-dropdown-menu">
           <a href="admissions/process.html">Admission Process</a>
@@ -156,7 +173,13 @@
         </div>
       </div>
 
-      <a href="contact.html">Contact</a>
+      <a href="contact.html">Contact Us</a>
+
+      <!-- Mobile-only Apply Now CTA inside drawer -->
+      <a href="admissions/inquiry.html" class="nav-mobile-apply">
+        <span>Apply Now</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
 
     </nav>
 
@@ -164,39 +187,34 @@
     <div class="header-actions">
       <!-- Search Trigger Button -->
       <button type="button" class="search-trigger-btn" id="searchBtn" aria-label="Search site (Ctrl+K)" title="Search website (Ctrl + K)">
-        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <span>Search</span>
       </button>
 
       <!-- Student & Parent Portal Dropdown -->
       <div class="nav-dropdown header-portal-dropdown">
         <button class="header-portal-btn" type="button" aria-expanded="false" title="Student &amp; Parent Portal">
-          <i class="fa-solid fa-user-graduate"></i>
+          <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
           <span>Portal</span>
-          <i class="fa-solid fa-chevron-down nav-chev"></i>
+          <i class="fa-solid fa-chevron-down nav-chev" aria-hidden="true"></i>
         </button>
         <div class="nav-dropdown-menu portal-dropdown-menu">
-          <div class="portal-menu-header">
-            <strong>Parent &amp; Student Portal</strong>
-            <small>Quick Campus Services</small>
-          </div>
-          <a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Academic Calendar</a>
-          <a href="fee-structure.html"><i class="fa-solid fa-receipt"></i> Fee Structure &amp; Pay</a>
-          <a href="admission-form.html"><i class="fa-solid fa-file-signature"></i> Online Admission Form</a>
-          <a href="downloads.html"><i class="fa-solid fa-file-arrow-down"></i> Downloads &amp; Documents</a>
-          <a href="social-media.html"><i class="fa-solid fa-share-nodes"></i> Social Media Connect</a>
-          <a href="faqs.html"><i class="fa-solid fa-circle-question"></i> Help &amp; FAQs</a>
+          <div class="portal-section-label">Parent &amp; Student Access</div>
+          <a href="https://savvyrewa.com/login" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-users" aria-hidden="true"></i> Parent Portal</a>
+          <a href="https://savvyrewa.com/userlogin" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Student Portal</a>
           <div class="portal-menu-divider"></div>
-          <a href="toppers-manager.html" id="openToppersBtn" class="portal-admin-link">
-            <i class="fa-solid fa-trophy" style="color: #d4af37;"></i> Toppers Portal <span class="portal-admin-tag">Admin</span>
-          </a>
+          <div class="portal-section-label">Quick Access</div>
+          <a href="calendar.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Academic Calendar</a>
+          <a href="fee-structure.html"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Fee Structure &amp; Pay</a>
+          <a href="downloads.html"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Downloads &amp; Documents</a>
+          <a href="faqs.html"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Help &amp; FAQs</a>
         </div>
       </div>
 
       <!-- Primary Apply Now CTA Button -->
       <a href="admissions/inquiry.html" class="apply-button">
         <span>Apply Now</span>
-        <i class="fa-solid fa-arrow-right"></i>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </a>
 
       <!-- Mobile Hamburger Button -->
@@ -206,7 +224,7 @@
         aria-label="Open navigation menu"
         aria-expanded="false"
       >
-        &#9776;
+        ☰
       </button>
     </div>
 
@@ -463,7 +481,7 @@
           <ul class="footer-chevron-list">
             <li><a href="index.html"><span class="chev">›</span> Home</a></li>
             <li><a href="about/school.html"><span class="chev">›</span> About Us</a></li>
-            <li><a href="academics/pre-primary.html"><span class="chev">›</span> Academics</a></li>
+            <li><a href="academics.html"><span class="chev">›</span> Academics</a></li>
             <li><a href="admissions/inquiry.html"><span class="chev">›</span> Admissions</a></li>
             <li><a href="facilities.html"><span class="chev">›</span> Facilities</a></li>
             <li><a href="gallery.html"><span class="chev">›</span> Gallery</a></li>
@@ -631,8 +649,8 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=42.0"></script>
-  <script src="js/social-connect.js?v=42.0"></script>
+  <script src="js/script.js?v=43.0"></script>
+  <script src="js/social-connect.js?v=43.0"></script>
 
   <!-- Floating Contact & Social Actions -->
   <aside class="floating-actions" aria-label="Quick contact and social channels">

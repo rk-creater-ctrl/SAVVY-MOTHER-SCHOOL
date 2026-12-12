@@ -55,12 +55,66 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateHeader);
 
   /* =========================================================
-     MOBILE MENU AND DROPDOWNS
+     MOBILE MENU, DROPDOWNS & ACTIVE NAVIGATION STATE
   ========================================================= */
 
   const menuButton = document.querySelector(".menu-button");
   const navigation = document.querySelector(".nav");
   const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+  function setDropdownState(dropdown, isOpen) {
+    dropdown.classList.toggle("active", isOpen);
+    const toggleBtn = dropdown.querySelector(".nav-dropdown-toggle, .nav-portal-btn, .header-portal-btn");
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+  }
+
+  function closeAllDropdowns() {
+    dropdowns.forEach((dropdown) => setDropdownState(dropdown, false));
+  }
+
+  function closeMobileNav() {
+    if (navigation) {
+      navigation.classList.remove("active");
+    }
+    if (menuButton) {
+      menuButton.textContent = "☰";
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function initActiveNavState() {
+    const normalizePath = (p) => {
+      if (!p) return "/";
+      let clean = p.replace(/\/index\.html$/i, "/");
+      if (!clean.endsWith("/") && clean.split("/").pop().indexOf(".") === -1) {
+        clean += "/";
+      }
+      return clean;
+    };
+    const currentPath = normalizePath(window.location.pathname);
+
+    document.querySelectorAll(".nav a[href], .portal-dropdown-menu a[href]").forEach((link) => {
+      const rawHref = link.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("http") || rawHref.startsWith("#")) return;
+      try {
+        const resolved = normalizePath(new URL(rawHref, window.location.href).pathname);
+        if (resolved === currentPath) {
+          link.classList.add("is-current");
+          link.setAttribute("aria-current", "page");
+          const parentDropdown = link.closest(".nav-dropdown");
+          if (parentDropdown) {
+            parentDropdown.classList.add("has-active");
+          }
+        }
+      } catch (_err) {
+        // Ignore malformed relative hrefs
+      }
+    });
+  }
+
+  initActiveNavState();
 
   if (menuButton && navigation) {
     menuButton.addEventListener("click", () => {
@@ -68,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       menuButton.textContent = isOpen ? "✕" : "☰";
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      if (!isOpen) closeAllDropdowns();
     });
   }
 
@@ -77,24 +132,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!dropdownButton) return;
 
     dropdownButton.addEventListener("click", (event) => {
-      if (window.innerWidth <= 1000 || dropdown.classList.contains("nav-portal-dropdown") || dropdown.classList.contains("header-portal-dropdown")) {
-        event.preventDefault();
+      event.preventDefault();
+      const willOpen = !dropdown.classList.contains("active");
 
-        dropdowns.forEach((item) => {
-          if (item !== dropdown) {
-            item.classList.remove("active");
-          }
-        });
+      dropdowns.forEach((item) => {
+        if (item !== dropdown) {
+          setDropdownState(item, false);
+        }
+      });
 
-        dropdown.classList.toggle("active");
-      }
+      setDropdownState(dropdown, willOpen);
     });
   });
 
   document.addEventListener("click", (event) => {
     dropdowns.forEach((dropdown) => {
       if (!dropdown.contains(event.target)) {
-        dropdown.classList.remove("active");
+        setDropdownState(dropdown, false);
       }
     });
 
@@ -104,41 +158,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const clickedMenuButton = menuButton && menuButton.contains(event.target);
 
     if (!clickedNavigation && !clickedMenuButton) {
-      if (navigation) {
-        navigation.classList.remove("active");
-      }
+      closeMobileNav();
+    }
+  });
 
-      if (menuButton) {
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-expanded", "false");
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAllDropdowns();
+      closeMobileNav();
+      if (document.activeElement && document.activeElement.closest(".nav-dropdown, .header-portal-dropdown")) {
+        document.activeElement.blur();
       }
     }
   });
 
   document.querySelectorAll(".nav a").forEach((link) => {
     link.addEventListener("click", () => {
-      if (window.innerWidth <= 1000 && navigation && menuButton) {
-        navigation.classList.remove("active");
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+      if (window.innerWidth <= 1000) {
+        closeMobileNav();
       }
     });
   });
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 1000) {
-      if (navigation) {
-        navigation.classList.remove("active");
-      }
-
-      if (menuButton) {
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-expanded", "false");
-      }
-
-      dropdowns.forEach((dropdown) => {
-        dropdown.classList.remove("active");
-      });
+      closeMobileNav();
+      closeAllDropdowns();
     }
   });
 
@@ -433,6 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Director's Message", desc: "Dr. Sujay Singh on holistic education, AI and character building", url: root + "about/director.html", badge: "Leadership", class: "badge-about" },
     { title: "Principal's Message", desc: "Ajeet Singh on academic excellence, discipline and future readiness", url: root + "about/principal.html", badge: "Leadership", class: "badge-about" },
     { title: "Headmistress's Message", desc: "Anupma Mishra on early childhood nurturing and emotional intelligence", url: root + "about/headmistress.html", badge: "Leadership", class: "badge-about" },
+    { title: "Academic Overview (Nursery to Class XII)", desc: "NCERT curriculum, Brain Science Lab, Data Science & AI, Abacus and all 5 wings", url: root + "academics.html", badge: "Academics", class: "badge-academics" },
     { title: "Pre-Primary / Toddler Wing", desc: "Playgroup, Nursery, Kindergarten with experiential learning and abacus", url: root + "academics/pre-primary.html", badge: "Academics", class: "badge-academics" },
     { title: "Primary School (Classes I-V)", desc: "NCERT foundational literacy, numeracy, Brain Science and Abacus", url: root + "academics/primary.html", badge: "Academics", class: "badge-academics" },
     { title: "Middle School (Classes VI-VIII)", desc: "Foundational STEM, Data Science & AI intro, languages and arts", url: root + "academics/middle.html", badge: "Academics", class: "badge-academics" },
@@ -1386,38 +1433,8 @@ document.addEventListener("DOMContentLoaded", () => {
       document.head.appendChild(style);
     }
 
-    // 2. Inject Portal Login links into Navigation
-    const portalMenus = document.querySelectorAll(
-      ".portal-dropdown-menu, .nav-portal-dropdown .nav-dropdown-menu, .nav-parent-dropdown"
-    );
-    portalMenus.forEach((menu) => {
-      if (menu.querySelector(".erp-portal-actions")) return;
-
-      const divider = document.createElement("div");
-      divider.className = "erp-nav-divider";
-      menu.appendChild(divider);
-
-      const actionWrap = document.createElement("div");
-      actionWrap.className = "erp-portal-actions";
-
-      const staffLink = document.createElement("a");
-      staffLink.className = "erp-portal-link";
-      staffLink.href = LOGIN_URL;
-      staffLink.target = "_blank";
-      staffLink.rel = "noopener noreferrer";
-      staffLink.innerHTML = `<i class="fa-solid fa-lock"></i> Admin / Staff Login`;
-
-      const studentLink = document.createElement("a");
-      studentLink.className = "erp-portal-link secondary";
-      studentLink.href = LOGIN_URL;
-      studentLink.target = "_blank";
-      studentLink.rel = "noopener noreferrer";
-      studentLink.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> Student & Parent Portal`;
-
-      actionWrap.appendChild(staffLink);
-      actionWrap.appendChild(studentLink);
-      menu.appendChild(actionWrap);
-    });
+    // 2. Public portal dropdown menus are defined declaratively in HTML
+    //    without dynamic admin/staff login link injection.
 
     // 3. Helper to Post Lead to API
     async function submitLead(leadData) {
