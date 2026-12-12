@@ -426,6 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Online Inquiry & Campus Tour", desc: "Submit an inquiry or schedule a guided campus tour with our counselors", url: root + "admissions/inquiry.html", badge: "Admissions", class: "badge-admissions" },
     { title: "Notice Board & Downloads Portal", desc: "Official school circulars, exam date-sheets, academic calendar & printable forms", url: root + "downloads.html", badge: "Notices", class: "badge-general" },
     { title: "Filterable Photo Gallery", desc: "Campus photography, events, health check-up camp, labs, sports day and celebrations", url: root + "gallery.html", badge: "Campus", class: "badge-facilities" },
+    { title: "Social Media Connect (YouTube & Facebook)", desc: "Watch campus highlights via our YouTube Videos Slider and Facebook Videos Slider", url: root + "social-media.html", badge: "Media", class: "badge-events" },
     { title: "Our School & Philosophy", desc: "History, vision, Sri Aurobindo five-fold education and values", url: root + "about/school.html", badge: "About", class: "badge-about" },
     { title: "Campus & Infrastructure", desc: "Smart classrooms, lush grounds, secure campus and modern architecture", url: root + "about/campus.html", badge: "About", class: "badge-about" },
     { title: "Faculty & Academic Mentors", desc: "Qualified educators, student-teacher ratio 1:30 and specialized staff", url: root + "about/faculty.html", badge: "About", class: "badge-about" },
