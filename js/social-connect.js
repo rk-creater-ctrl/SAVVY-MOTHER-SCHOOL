@@ -36,7 +36,7 @@
         url: "https://www.youtube.com/shorts/RA0g-HK912Q"
       }
     ],
-    facebookPageUrl: "https://www.facebook.com/savvymotherschool",
+    facebookPageUrl: "https://www.facebook.com/profile.php?id=100054270261135",
     facebookVideos: [
       {
         url: "https://www.facebook.com/reel/1982700379373306",
@@ -84,6 +84,22 @@
     });
   }
 
+  function getFacebookBaseUrl(url) {
+    const clean = safeHttpUrl(url) || "https://www.facebook.com/profile.php?id=100054270261135";
+    if (/facebook\.com\/profile\.php/i.test(clean)) {
+      return clean.replace(/([?&])sk=[^&]+/i, "").replace(/[?&]$/, "");
+    }
+    return clean.replace(/\/+$/, "");
+  }
+
+  function getFacebookTabUrl(url, tab) {
+    const base = getFacebookBaseUrl(url);
+    if (/facebook\.com\/profile\.php/i.test(base)) {
+      return base + (base.indexOf("?") >= 0 ? "&" : "?") + "sk=" + tab;
+    }
+    return base + "/" + tab;
+  }
+
   function loadEffectiveSocialConfig() {
     let saved = null;
     try {
@@ -93,6 +109,12 @@
       saved = null;
     }
     const merged = Object.assign({}, DEFAULT_SOCIAL_CONFIG, window.SAVVY_SOCIAL_CONFIG || {}, saved || {});
+    if (
+      !merged.facebookPageUrl ||
+      /^https?:\/\/(www\.)?facebook\.com\/savvymotherschool\/?$/i.test(String(merged.facebookPageUrl).trim())
+    ) {
+      merged.facebookPageUrl = DEFAULT_SOCIAL_CONFIG.facebookPageUrl;
+    }
     merged.facebookVideos = enrichFacebookEntries(merged.facebookVideos);
     return merged;
   }
@@ -116,7 +138,7 @@
       title: "Educational Tours & Excursions",
       desc: "Guided heritage walks, outdoor team adventures, and memorable batch travel stories shared on Facebook.",
       thumb: "images/gallery/TRIP/trip_1.jpeg",
-      href: "https://www.facebook.com/savvymotherschool/videos"
+      href: "https://www.facebook.com/profile.php?id=100054270261135&sk=photos"
     }
   ];
 
@@ -516,7 +538,11 @@
   function buildFacebookPagePluginCard(pageUrl) {
     const card = createEl("article", "video-slide-card");
     const media = createEl("div", "video-media-box fb-feed-box");
-    const encoded = encodeURIComponent(pageUrl);
+    const baseUrl = getFacebookBaseUrl(pageUrl);
+    const embedTarget = /profile\.php/i.test(baseUrl)
+      ? "https://www.facebook.com/savvymotherschool"
+      : baseUrl;
+    const encoded = encodeURIComponent(embedTarget);
     const iframe = document.createElement("iframe");
     iframe.src =
       "https://www.facebook.com/plugins/page.php?href=" +
@@ -529,26 +555,34 @@
 
     const body = createEl("div", "video-card-body");
     const meta = createEl("div", "video-card-meta");
-    meta.appendChild(createEl("span", "", "Official Facebook Page"));
+    meta.appendChild(createEl("span", "", "Official Facebook Community"));
     meta.appendChild(createEl("span", "", "Connected"));
 
     body.appendChild(meta);
-    body.appendChild(createEl("h3", "", "Savvy Mother Official Timeline & Videos"));
+    body.appendChild(createEl("h3", "", "Savvy Mother Main Account & Timeline"));
     body.appendChild(
       createEl(
         "p",
         "",
-        "Browse recent reels, photo stories, and event broadcasts posted on our verified Facebook page."
+        "Open our main Savvy Mother Facebook account for campus photos, celebration reels, and community updates."
       )
     );
 
     const footer = createEl("div", "video-card-footer");
-    const ext = createEl("a", "video-watch-link");
-    ext.href = pageUrl + "/videos";
-    ext.target = "_blank";
-    ext.rel = "noopener noreferrer";
-    ext.innerHTML = 'View All Facebook Videos <i class="fa-solid fa-arrow-up-right-from-square"></i>';
-    footer.appendChild(ext);
+    const mainBtn = createEl("a", "video-watch-link");
+    mainBtn.href = baseUrl;
+    mainBtn.target = "_blank";
+    mainBtn.rel = "noopener noreferrer";
+    mainBtn.innerHTML = 'Open Main Account <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+
+    const photosBtn = createEl("a", "video-watch-link");
+    photosBtn.href = getFacebookTabUrl(baseUrl, "photos");
+    photosBtn.target = "_blank";
+    photosBtn.rel = "noopener noreferrer";
+    photosBtn.innerHTML = 'View Photos <i class="fa-solid fa-images"></i>';
+
+    footer.appendChild(mainBtn);
+    footer.appendChild(photosBtn);
 
     body.appendChild(footer);
     card.appendChild(media);
@@ -776,7 +810,7 @@
       if (!fbTrack) return;
       fbTrack.innerHTML = "";
 
-      const pageUrl = safeHttpUrl(cfg.facebookPageUrl) || "https://www.facebook.com/savvymotherschool";
+      const pageUrl = getFacebookBaseUrl(cfg.facebookPageUrl);
       if (fbFollowBtn) fbFollowBtn.href = pageUrl;
 
       const list = [];

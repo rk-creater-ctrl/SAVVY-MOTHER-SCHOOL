@@ -1116,7 +1116,7 @@
           <div class="form-group">
             <label for="adminFbPageUrl">Official Facebook Page URL</label>
             <div class="social-admin-row">
-              <input type="url" id="adminFbPageUrl" class="form-control" placeholder="https://www.facebook.com/savvymotherschool" required>
+              <input type="url" id="adminFbPageUrl" class="form-control" placeholder="https://www.facebook.com/profile.php?id=100054270261135" required>
               <button type="submit" class="btn-save" style="flex:0 0 auto; width:auto; padding:9px 16px; background:#1877f2;">Save</button>
             </div>
           </div>
@@ -1814,7 +1814,7 @@
           url: "https://www.youtube.com/shorts/RA0g-HK912Q"
         }
       ],
-      facebookPageUrl: "https://www.facebook.com/savvymotherschool",
+      facebookPageUrl: "https://www.facebook.com/profile.php?id=100054270261135",
       facebookVideos: [
         {
           url: "https://www.facebook.com/reel/1982700379373306",
@@ -1841,7 +1841,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
-            return Object.assign(JSON.parse(JSON.stringify(DEFAULT_SOCIAL_ADMIN)), parsed);
+            const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SOCIAL_ADMIN)), parsed);
+            if (/^https?:\/\/(www\.)?facebook\.com\/savvymotherschool\/?$/i.test(String(merged.facebookPageUrl || "").trim())) {
+              merged.facebookPageUrl = DEFAULT_SOCIAL_ADMIN.facebookPageUrl;
+            }
+            return merged;
           }
         }
       } catch (_e) {}
