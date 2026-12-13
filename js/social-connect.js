@@ -126,7 +126,7 @@
       tag: "Channel Connect Ready",
       title: "Official School YouTube Stream",
       desc: "Watch uploads directly from our official YouTube channel.",
-      thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0064.jpg.jpeg",
+      thumb: "images/gallery/ASSEMBLY/484230349_1178563343962663_6173465838767906019_n.jpg",
       actionLabel: "Open YouTube Channel",
       actionHref: "https://www.youtube.com/@DrSKSingh-ct4vq"
     }
@@ -600,7 +600,7 @@
     const tag = (typeof entry === "object" && entry.tag) || "Facebook Reel";
     const fallbackThumb =
       (typeof entry === "object" && entry.thumb) ||
-      "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg";
+      "images/gallery/ASSEMBLY/484230349_1178563343962663_6173465838767906019_n.jpg";
 
     const card = createEl("article", "video-slide-card");
     const media = createEl("div", "video-media-box fb-video-box");
