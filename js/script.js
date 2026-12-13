@@ -1188,9 +1188,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const topperAuthError = document.getElementById("topperAuthError");
   const toggleTopperEye = document.getElementById("toggleTopperEye");
 
+  const toppersUrl = root + "toppers-manager.html";
+
   function openToppersManager() {
     if (sessionStorage.getItem("savvy_toppers_auth") === "true") {
-      window.location.href = "toppers-manager.html";
+      window.location.href = toppersUrl;
       return;
     }
     if (toppersModal) {
@@ -1201,7 +1203,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => topperAuthPass.focus(), 150);
       }
     } else {
-      window.location.href = "toppers-manager.html";
+      window.location.href = toppersUrl;
     }
   }
 
@@ -1242,7 +1244,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const entered = topperAuthPass.value.trim().toLowerCase();
       if (entered === "savvy") {
         sessionStorage.setItem("savvy_toppers_auth", "true");
-        window.location.href = "toppers-manager.html";
+        window.location.href = toppersUrl;
       } else {
         if (topperAuthError) {
           topperAuthError.style.display = "block";
