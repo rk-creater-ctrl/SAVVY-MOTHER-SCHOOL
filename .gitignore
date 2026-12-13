@@ -5,3 +5,4 @@ Thumbs.db
 .idea/
 
 *.mp4
+!videos/*.mp4
