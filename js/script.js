@@ -419,6 +419,64 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
+     STATISTICS SUBTLE COUNT-UP ANIMATION
+  ========================================================= */
+  const statCounters = document.querySelectorAll(".stats .stat strong");
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (statCounters.length && !prefersReducedMotion) {
+    const animateStatValue = (strongEl) => {
+      if (strongEl.dataset.counted) return;
+      strongEl.dataset.counted = "1";
+
+      // Only animate simple numeric prefix (e.g. "90%", "454+", "22+ Years") — skip ratio like "1 : 27"
+      const textNode = [...strongEl.childNodes].find(
+        (n) => n.nodeType === 3 && n.textContent.trim().length > 0
+      );
+      if (!textNode) return;
+      const raw = textNode.textContent;
+      const match = raw.match(/^(\s*)(\d+)([+%]?)(\s*)$/);
+      if (!match) return;
+
+      const [, lead, numStr, suffix, trail] = match;
+      const target = parseInt(numStr, 10);
+      if (!target || target <= 1) return;
+
+      const start = performance.now();
+      const duration = 650;
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        textNode.textContent = lead + current + suffix + trail;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          textNode.textContent = raw;
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const statsBand = document.querySelector(".stats");
+    if (statsBand && "IntersectionObserver" in window) {
+      const statObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              statCounters.forEach(animateStatValue);
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      statObserver.observe(statsBand);
+    }
+  }
+
+  /* =========================================================
      NEWS DOTS
   ========================================================= */
 
