@@ -769,6 +769,70 @@
       margin-left: 6px;
     }
 
+    /* Social Media Portal Panel */
+    .social-admin-section {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .social-admin-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .social-admin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .social-admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .social-admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+
+    .social-admin-item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .social-admin-item-meta strong {
+      display: block;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-admin-item-meta small {
+      display: block;
+      color: #64748b;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
   </style>
 </head>
 <body class="admin-body">
@@ -939,6 +1003,15 @@
               <option value="Rank 1" selected>Rank 1 (Gold Trophy)</option>
               <option value="Rank 2">Rank 2 (Silver Trophy)</option>
               <option value="Rank 3">Rank 3 (Bronze Trophy)</option>
+              <option value="Rank 4">Rank 4</option>
+              <option value="Rank 5">Rank 5</option>
+              <option value="Rank 6">Rank 6</option>
+              <option value="Rank 7">Rank 7</option>
+              <option value="Rank 8">Rank 8</option>
+              <option value="Rank 9">Rank 9</option>
+              <option value="Rank 10">Rank 10</option>
+              <option value="Rank 11">Rank 11</option>
+              <option value="Rank 12">Rank 12</option>
               <option value="Class Topper">Class Topper</option>
               <option value="Star Achiever">Star Achiever</option>
             </select>
@@ -989,13 +1062,93 @@
 
     </div>
 
+    <!-- SOCIAL MEDIA URLS MANAGER (YOUTUBE & FACEBOOK REELS) -->
+    <section class="social-admin-section" id="socialMediaPortalSection">
+      <!-- YOUTUBE MANAGER -->
+      <div class="panel-card">
+        <h3 class="panel-card-title">
+          <span><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube Channel &amp; Videos</span>
+          <a href="social-media.html#youtube-connect" target="_blank" style="font-size: 12px; color: #a71930; font-weight: 700; text-decoration: none;">
+            View Live &rarr;
+          </a>
+        </h3>
+
+        <form id="ytChannelConfigForm" autocomplete="off">
+          <div class="form-group">
+            <label for="adminYtChannelUrl">YouTube Channel URL</label>
+            <div class="social-admin-row">
+              <input type="url" id="adminYtChannelUrl" class="form-control" placeholder="https://www.youtube.com/@DrSKSingh-ct4vq" required>
+              <button type="submit" class="btn-save" style="flex:0 0 auto; width:auto; padding:9px 16px;">Save</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adminYtChannelId">Channel UC ID <small>(Optional for auto feed)</small></label>
+            <input type="text" id="adminYtChannelId" class="form-control" placeholder="e.g. UCX3yu4EiW3dhRQ7IEKmQWnw">
+          </div>
+        </form>
+
+        <form id="ytAddVideoForm" autocomplete="off" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+          <div class="form-group">
+            <label for="adminYtVideoUrl">Add YouTube Video or Short URL</label>
+            <input type="url" id="adminYtVideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=... or /shorts/..." required>
+          </div>
+          <div class="social-admin-row">
+            <input type="text" id="adminYtVideoTitle" class="form-control" placeholder="Video title (optional)">
+            <button type="submit" class="btn-save" style="flex:0 0 auto; width:auto; padding:9px 16px;">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+        </form>
+
+        <div class="social-admin-list" id="adminYtVideosList"></div>
+      </div>
+
+      <!-- FACEBOOK MANAGER -->
+      <div class="panel-card">
+        <h3 class="panel-card-title">
+          <span><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook Page &amp; Reels</span>
+          <a href="social-media.html#facebook-connect" target="_blank" style="font-size: 12px; color: #1877f2; font-weight: 700; text-decoration: none;">
+            View Live &rarr;
+          </a>
+        </h3>
+
+        <form id="fbPageConfigForm" autocomplete="off">
+          <div class="form-group">
+            <label for="adminFbPageUrl">Official Facebook Page URL</label>
+            <div class="social-admin-row">
+              <input type="url" id="adminFbPageUrl" class="form-control" placeholder="https://www.facebook.com/savvymotherschool" required>
+              <button type="submit" class="btn-save" style="flex:0 0 auto; width:auto; padding:9px 16px; background:#1877f2;">Save</button>
+            </div>
+          </div>
+        </form>
+
+        <form id="fbAddVideoForm" autocomplete="off" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+          <div class="form-group">
+            <label for="adminFbVideoUrl">Add Facebook Video or Reel URL</label>
+            <input type="url" id="adminFbVideoUrl" class="form-control" placeholder="https://www.facebook.com/reel/..." required>
+          </div>
+          <div class="social-admin-row">
+            <input type="text" id="adminFbVideoTitle" class="form-control" placeholder="Reel / Video title (optional)">
+            <button type="submit" class="btn-save" style="flex:0 0 auto; width:auto; padding:9px 16px; background:#1877f2;">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+        </form>
+
+        <div class="social-admin-list" id="adminFbVideosList"></div>
+      </div>
+    </section>
+
     <!-- DATA MANAGEMENT FOOTER -->
     <section class="tools-footer-card">
       <div>
         <strong style="font-size:13.5px;"><i class="fa-solid fa-database"></i> Backup &amp; Storage</strong>
-        <p style="font-size:12px; color:var(--admin-text-muted); margin:2px 0 0 0;">All records are saved securely in your browser and sync instantly to the homepage slider.</p>
+        <p style="font-size:12px; color:var(--admin-text-muted); margin:2px 0 0 0;">All toppers and social media links are saved in your browser and sync instantly to the website.</p>
       </div>
       <div class="tools-btn-group">
+        <button type="button" class="btn-admin-nav btn-outline" id="btnResetSocialDefaults" style="color:#1558b8;">
+          <i class="fa-solid fa-share-nodes"></i> Reset Social Links
+        </button>
         <button type="button" class="btn-admin-nav btn-outline" id="btnExportJson">
           <i class="fa-solid fa-download"></i> Export Backup (JSON)
         </button>
@@ -1021,6 +1174,8 @@
   <script>
     const AUTH_KEY = "savvy_toppers_auth";
     const EXPECTED_PASS = "savvy";
+    const TOPPERS_STORAGE_KEY = "savvy_toppers_data";
+    const SOCIAL_STORAGE_KEY = "savvy_social_media_config";
 
     const managerLockOverlay = document.getElementById("managerLockOverlay");
     const managerLockForm = document.getElementById("managerLockForm");
@@ -1207,8 +1362,9 @@
             );
             if (hasMock) {
               console.log("Migrating mock data to authentic 12 toppers in manager...");
-              saveData(DEFAULT_TOPPERS_DATA);
-              return DEFAULT_TOPPERS_DATA;
+              const cloned = JSON.parse(JSON.stringify(DEFAULT_TOPPERS_DATA));
+              saveData(cloned);
+              return cloned;
             }
             if (parsed.students.length > 0) return parsed;
           }
@@ -1216,16 +1372,18 @@
       } catch (e) {
         console.error("Load data error", e);
       }
-      return DEFAULT_TOPPERS_DATA;
+      return JSON.parse(JSON.stringify(DEFAULT_TOPPERS_DATA));
     }
 
-    function saveData() {
+    function saveData(targetData) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(TOPPERS_STORAGE_KEY, JSON.stringify(targetData || data));
       } catch (e) {
         console.error("Failed to save to localStorage", e);
       }
     }
+
+    let data = loadData();
 
     // Elements
     const yearTabsContainer = document.getElementById("yearTabsContainer");
@@ -1633,10 +1791,228 @@
       }
     });
 
+    // =========================================================
+    // SOCIAL MEDIA LINKS PORTAL MANAGER
+    // =========================================================
+    const DEFAULT_SOCIAL_ADMIN = {
+      youtubeChannelUrl: "https://www.youtube.com/@DrSKSingh-ct4vq",
+      youtubeChannelId: "UCX3yu4EiW3dhRQ7IEKmQWnw",
+      youtubeVideos: [
+        {
+          id: "-VjrhmGZqSI",
+          title: "How to Use IS & ARE Correctly | English Grammar & Speaking",
+          url: "https://www.youtube.com/watch?v=-VjrhmGZqSI"
+        },
+        {
+          id: "8eH7dIvSzGI",
+          title: "Savvy Mother School Rewa — Student Spotlight",
+          url: "https://www.youtube.com/shorts/8eH7dIvSzGI"
+        },
+        {
+          id: "RA0g-HK912Q",
+          title: "Savvy Mother Campus Highlight (Short)",
+          url: "https://www.youtube.com/shorts/RA0g-HK912Q"
+        }
+      ],
+      facebookPageUrl: "https://www.facebook.com/savvymotherschool",
+      facebookVideos: [
+        {
+          url: "https://www.facebook.com/reel/1982700379373306",
+          title: "Savvy Mother Campus Reel #1",
+          tag: "Facebook Reel",
+          thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
+        },
+        {
+          url: "https://www.facebook.com/reel/1776402663624668",
+          title: "Savvy Mother Campus Reel #2",
+          tag: "Facebook Reel",
+          thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg"
+        }
+      ]
+    };
+
+    function loadSocialAdminConfig() {
+      try {
+        const raw = localStorage.getItem(SOCIAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return Object.assign(JSON.parse(JSON.stringify(DEFAULT_SOCIAL_ADMIN)), parsed);
+          }
+        }
+      } catch (_e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SOCIAL_ADMIN));
+    }
+
+    function saveSocialAdminConfig() {
+      try {
+        localStorage.setItem(SOCIAL_STORAGE_KEY, JSON.stringify(socialData));
+      } catch (_e) {}
+    }
+
+    let socialData = loadSocialAdminConfig();
+
+    const adminYtChannelUrl = document.getElementById("adminYtChannelUrl");
+    const adminYtChannelId = document.getElementById("adminYtChannelId");
+    const adminYtVideosList = document.getElementById("adminYtVideosList");
+    const adminFbPageUrl = document.getElementById("adminFbPageUrl");
+    const adminFbVideosList = document.getElementById("adminFbVideosList");
+
+    function extractYtId(url) {
+      if (!url) return "";
+      if (/^[A-Za-z0-9_-]{11}$/.test(url.trim())) return url.trim();
+      const m = url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function renderSocialAdminLists() {
+      if (adminYtChannelUrl) adminYtChannelUrl.value = socialData.youtubeChannelUrl || "";
+      if (adminYtChannelId) adminYtChannelId.value = socialData.youtubeChannelId || "";
+      if (adminFbPageUrl) adminFbPageUrl.value = socialData.facebookPageUrl || "";
+
+      if (adminYtVideosList) {
+        adminYtVideosList.innerHTML = "";
+        (socialData.youtubeVideos || []).forEach((v, idx) => {
+          const row = document.createElement("div");
+          row.className = "social-admin-item";
+          const meta = document.createElement("div");
+          meta.className = "social-admin-item-meta";
+          const st = document.createElement("strong");
+          st.textContent = v.title || ("YouTube Video #" + (idx + 1));
+          const sm = document.createElement("small");
+          sm.textContent = v.url || ("https://www.youtube.com/watch?v=" + v.id);
+          meta.appendChild(st);
+          meta.appendChild(sm);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-card-action btn-delete";
+          delBtn.title = "Remove video";
+          delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+          delBtn.addEventListener("click", () => {
+            socialData.youtubeVideos.splice(idx, 1);
+            saveSocialAdminConfig();
+            renderSocialAdminLists();
+            showToast("Removed YouTube video");
+          });
+
+          row.appendChild(meta);
+          row.appendChild(delBtn);
+          adminYtVideosList.appendChild(row);
+        });
+      }
+
+      if (adminFbVideosList) {
+        adminFbVideosList.innerHTML = "";
+        (socialData.facebookVideos || []).forEach((v, idx) => {
+          const url = typeof v === "string" ? v : v.url;
+          const title = (typeof v === "object" && v.title) || ("Facebook Video #" + (idx + 1));
+          const row = document.createElement("div");
+          row.className = "social-admin-item";
+          const meta = document.createElement("div");
+          meta.className = "social-admin-item-meta";
+          const st = document.createElement("strong");
+          st.textContent = title;
+          const sm = document.createElement("small");
+          sm.textContent = url;
+          meta.appendChild(st);
+          meta.appendChild(sm);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-card-action btn-delete";
+          delBtn.title = "Remove video";
+          delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+          delBtn.addEventListener("click", () => {
+            socialData.facebookVideos.splice(idx, 1);
+            saveSocialAdminConfig();
+            renderSocialAdminLists();
+            showToast("Removed Facebook Reel / Video");
+          });
+
+          row.appendChild(meta);
+          row.appendChild(delBtn);
+          adminFbVideosList.appendChild(row);
+        });
+      }
+    }
+
+    document.getElementById("ytChannelConfigForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      socialData.youtubeChannelUrl = adminYtChannelUrl.value.trim();
+      socialData.youtubeChannelId = adminYtChannelId.value.trim();
+      saveSocialAdminConfig();
+      showToast("YouTube channel link saved!");
+    });
+
+    document.getElementById("ytAddVideoForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const urlEl = document.getElementById("adminYtVideoUrl");
+      const titleEl = document.getElementById("adminYtVideoTitle");
+      const url = urlEl.value.trim();
+      const id = extractYtId(url);
+      if (!id) {
+        showToast("Please enter a valid YouTube watch or shorts URL", true);
+        return;
+      }
+      socialData.youtubeVideos = socialData.youtubeVideos || [];
+      socialData.youtubeVideos.unshift({
+        id: id,
+        url: url,
+        title: titleEl.value.trim() || "Savvy Mother YouTube Video",
+        tag: url.includes("/shorts/") ? "YouTube Short" : "YouTube Video"
+      });
+      saveSocialAdminConfig();
+      renderSocialAdminLists();
+      urlEl.value = "";
+      titleEl.value = "";
+      showToast("YouTube video added to website slider!");
+    });
+
+    document.getElementById("fbPageConfigForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      socialData.facebookPageUrl = adminFbPageUrl.value.trim();
+      saveSocialAdminConfig();
+      showToast("Facebook Page URL saved!");
+    });
+
+    document.getElementById("fbAddVideoForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const urlEl = document.getElementById("adminFbVideoUrl");
+      const titleEl = document.getElementById("adminFbVideoTitle");
+      const url = urlEl.value.trim();
+      if (!/(facebook\.com|fb\.watch)/i.test(url)) {
+        showToast("Please enter a valid Facebook video or reel URL", true);
+        return;
+      }
+      socialData.facebookVideos = socialData.facebookVideos || [];
+      socialData.facebookVideos.unshift({
+        url: url,
+        title: titleEl.value.trim() || "Savvy Mother Facebook Reel",
+        tag: "Facebook Reel",
+        thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
+      });
+      saveSocialAdminConfig();
+      renderSocialAdminLists();
+      urlEl.value = "";
+      titleEl.value = "";
+      showToast("Facebook Reel added to website slider!");
+    });
+
+    document.getElementById("btnResetSocialDefaults")?.addEventListener("click", () => {
+      if (confirm("Reset YouTube & Facebook links back to default school configuration?")) {
+        localStorage.removeItem(SOCIAL_STORAGE_KEY);
+        socialData = loadSocialAdminConfig();
+        renderSocialAdminLists();
+        showToast("Social Media links reset to defaults!");
+      }
+    });
+
     // Check auth on page load
     checkAuth();
     renderYearTabs();
     renderToppersList();
+    renderSocialAdminLists();
   </script>
 </body>
 </html>

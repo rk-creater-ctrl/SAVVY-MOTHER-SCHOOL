@@ -5,56 +5,68 @@
 (function () {
   "use strict";
 
-  window.SAVVY_SOCIAL_CONFIG = Object.assign(
-    {
-      youtubeChannelUrl: "https://www.youtube.com/@DrSKSingh-ct4vq",
-      youtubeChannelId: "UCX3yu4EiW3dhRQ7IEKmQWnw",
-      youtubeVideos: [
-        {
-          id: "-VjrhmGZqSI",
-          title: "How to Use IS & ARE Correctly | English Grammar & Speaking",
-          desc: "Clear spoken English grammar lesson by Dr. S.K. Singh on our official YouTube channel.",
-          date: "Spoken English",
-          tag: "YouTube Video",
-          url: "https://www.youtube.com/watch?v=-VjrhmGZqSI"
-        },
-        {
-          id: "8eH7dIvSzGI",
-          title: "Savvy Mother School Rewa — Student Spotlight",
-          desc: "Featured student short reel from Savvy Mother International School, Rewa.",
-          date: "YouTube Short",
-          tag: "YouTube Short",
-          url: "https://www.youtube.com/shorts/8eH7dIvSzGI"
-        },
-        {
-          id: "RA0g-HK912Q",
-          title: "Savvy Mother Campus Highlight (Short)",
-          desc: "Campus moment featured on our official YouTube channel (@DrSKSingh-ct4vq).",
-          date: "YouTube Short",
-          tag: "YouTube Short",
-          url: "https://www.youtube.com/shorts/RA0g-HK912Q"
-        }
-      ],
-      facebookPageUrl: "https://www.facebook.com/savvymotherschool",
-      facebookVideos: [
-        {
-          url: "https://www.facebook.com/reel/1982700379373306",
-          title: "Savvy Mother Campus Reel #1",
-          desc: "Click Play to watch this official Savvy Mother Facebook Reel directly inside the website.",
-          tag: "Facebook Reel",
-          thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
-        },
-        {
-          url: "https://www.facebook.com/reel/1776402663624668",
-          title: "Savvy Mother Campus Reel #2",
-          desc: "Click Play to stream our Facebook Reel spotlight directly inside the website player.",
-          tag: "Facebook Reel",
-          thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg"
-        }
-      ]
-    },
-    window.SAVVY_SOCIAL_CONFIG || {}
-  );
+  const SOCIAL_STORAGE_KEY = "savvy_social_media_config";
+
+  const DEFAULT_SOCIAL_CONFIG = {
+    youtubeChannelUrl: "https://www.youtube.com/@DrSKSingh-ct4vq",
+    youtubeChannelId: "UCX3yu4EiW3dhRQ7IEKmQWnw",
+    youtubeVideos: [
+      {
+        id: "-VjrhmGZqSI",
+        title: "How to Use IS & ARE Correctly | English Grammar & Speaking",
+        desc: "Clear spoken English grammar lesson by Dr. S.K. Singh on our official YouTube channel.",
+        date: "Spoken English",
+        tag: "YouTube Video",
+        url: "https://www.youtube.com/watch?v=-VjrhmGZqSI"
+      },
+      {
+        id: "8eH7dIvSzGI",
+        title: "Savvy Mother School Rewa — Student Spotlight",
+        desc: "Featured student short reel from Savvy Mother International School, Rewa.",
+        date: "YouTube Short",
+        tag: "YouTube Short",
+        url: "https://www.youtube.com/shorts/8eH7dIvSzGI"
+      },
+      {
+        id: "RA0g-HK912Q",
+        title: "Savvy Mother Campus Highlight (Short)",
+        desc: "Campus moment featured on our official YouTube channel (@DrSKSingh-ct4vq).",
+        date: "YouTube Short",
+        tag: "YouTube Short",
+        url: "https://www.youtube.com/shorts/RA0g-HK912Q"
+      }
+    ],
+    facebookPageUrl: "https://www.facebook.com/savvymotherschool",
+    facebookVideos: [
+      {
+        url: "https://www.facebook.com/reel/1982700379373306",
+        title: "Savvy Mother Campus Reel #1",
+        desc: "Click Play to watch this official Savvy Mother Facebook Reel directly inside the website.",
+        tag: "Facebook Reel",
+        thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
+      },
+      {
+        url: "https://www.facebook.com/reel/1776402663624668",
+        title: "Savvy Mother Campus Reel #2",
+        desc: "Click Play to stream our Facebook Reel spotlight directly inside the website player.",
+        tag: "Facebook Reel",
+        thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg"
+      }
+    ]
+  };
+
+  function loadEffectiveSocialConfig() {
+    let saved = null;
+    try {
+      const raw = localStorage.getItem(SOCIAL_STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (_err) {
+      saved = null;
+    }
+    return Object.assign({}, DEFAULT_SOCIAL_CONFIG, window.SAVVY_SOCIAL_CONFIG || {}, saved || {});
+  }
+
+  window.SAVVY_SOCIAL_CONFIG = loadEffectiveSocialConfig();
 
   const DEFAULT_YT_SHOWCASE = [
     {
@@ -608,15 +620,11 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const cfg = window.SAVVY_SOCIAL_CONFIG;
+    let cfg = loadEffectiveSocialConfig();
 
     // 1. Initialize YouTube Slider
     const ytTrack = document.getElementById("ytCarouselTrack");
-    const ytStatusDot = document.getElementById("ytStatusDot");
-    const ytStatusText = document.getElementById("ytStatusText");
     const ytChannelBtn = document.getElementById("ytChannelBtn");
-    const ytPreviewForm = document.getElementById("ytPreviewForm");
-    const ytPreviewInput = document.getElementById("ytPreviewInput");
 
     const ytCarousel = new VideoCarousel({
       trackId: "ytCarouselTrack",
@@ -626,17 +634,15 @@
       dotsId: "ytCarouselDots"
     });
 
-    async function renderYouTubeSlider(overrideInput) {
+    async function renderYouTubeSlider() {
       if (!ytTrack) return;
       ytTrack.innerHTML = "";
 
-      const parsedOverride = overrideInput ? parseYouTubeInput(overrideInput) : null;
-      const effectiveChannelUrl =
-        (parsedOverride && parsedOverride.type !== "video" ? parsedOverride.url : "") ||
-        safeHttpUrl(cfg.youtubeChannelUrl);
+      const parsedCh = parseYouTubeInput(cfg.youtubeChannelUrl);
+      const effectiveChannelUrl = safeHttpUrl(cfg.youtubeChannelUrl) || (parsedCh && parsedCh.url) || "https://www.youtube.com/@DrSKSingh-ct4vq";
       const effectiveChannelId =
-        (parsedOverride && parsedOverride.type === "channelId" ? parsedOverride.channelId : "") ||
-        (cfg.youtubeChannelId || "").trim();
+        (cfg.youtubeChannelId || "").trim() ||
+        (parsedCh && parsedCh.type === "channelId" ? parsedCh.channelId : "");
 
       if (ytChannelBtn && effectiveChannelUrl) {
         ytChannelBtn.href = effectiveChannelUrl;
@@ -645,33 +651,7 @@
       const addedCards = [];
       const seenIds = new Set();
 
-      if (parsedOverride && parsedOverride.type === "video") {
-        seenIds.add(parsedOverride.videoId);
-        addedCards.push(
-          buildYouTubeVideoCard(
-            {
-              id: parsedOverride.videoId,
-              title: "Previewed YouTube Video",
-              date: "Live Preview",
-              tag: "Live Preview",
-              url: parsedOverride.url
-            },
-            ytTrack
-          )
-        );
-      }
-
-      if (parsedOverride && parsedOverride.type === "playlist") {
-        addedCards.push(
-          buildYouTubePlaylistCard(
-            parsedOverride.playlistId,
-            "Previewed YouTube Playlist",
-            parsedOverride.url
-          )
-        );
-      }
-
-      if (!parsedOverride && Array.isArray(cfg.youtubeVideos)) {
+      if (Array.isArray(cfg.youtubeVideos)) {
         cfg.youtubeVideos.forEach((entry, idx) => {
           const item = typeof entry === "string" ? { id: extractYouTubeVideoId(entry), url: entry } : entry;
           const id = extractYouTubeVideoId(item.id || item.url || "");
@@ -705,61 +685,27 @@
         addedCards.push(
           buildYouTubePlaylistCard(
             uploadsPlaylist,
-            "Channel Uploads Playlist (@DrSKSingh-ct4vq)",
-            effectiveChannelUrl || "https://www.youtube.com/channel/" + effectiveChannelId
+            "Channel Uploads Playlist",
+            effectiveChannelUrl
           )
         );
       }
 
       if (addedCards.length > 0) {
         addedCards.forEach((c) => ytTrack.appendChild(c));
-        if (ytStatusDot) {
-          ytStatusDot.classList.remove("ready");
-          ytStatusDot.classList.add("live");
-        }
-        if (ytStatusText) {
-          ytStatusText.textContent =
-            "Connected to @DrSKSingh-ct4vq — click any video below to play directly on the website.";
-        }
       } else {
         DEFAULT_YT_SHOWCASE.forEach((item) => {
           ytTrack.appendChild(buildShowcaseCard(item, false));
         });
-        if (ytStatusDot) {
-          ytStatusDot.classList.remove("live");
-          ytStatusDot.classList.add("ready");
-        }
       }
 
       ytCarousel.refresh(true);
     }
 
-    if (ytPreviewForm && ytPreviewInput) {
-      ytPreviewForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const val = ytPreviewInput.value.trim();
-        if (!val) {
-          renderYouTubeSlider("");
-          return;
-        }
-        const parsed = parseYouTubeInput(val);
-        if (!parsed) {
-          if (ytStatusText) {
-            ytStatusText.textContent = "Please enter a valid YouTube channel, playlist, or video URL.";
-          }
-          return;
-        }
-        renderYouTubeSlider(val);
-      });
-    }
-
-    renderYouTubeSlider("");
+    renderYouTubeSlider();
 
     // 2. Initialize Facebook Videos Slider
     const fbTrack = document.getElementById("fbCarouselTrack");
-    const fbStatusText = document.getElementById("fbStatusText");
-    const fbPreviewForm = document.getElementById("fbPreviewForm");
-    const fbPreviewInput = document.getElementById("fbPreviewInput");
     const fbFollowBtn = document.getElementById("fbFollowBtn");
 
     const fbCarousel = new VideoCarousel({
@@ -770,7 +716,7 @@
       dotsId: "fbCarouselDots"
     });
 
-    function renderFacebookSlider(previewVideoUrl) {
+    function renderFacebookSlider() {
       if (!fbTrack) return;
       fbTrack.innerHTML = "";
 
@@ -779,14 +725,6 @@
 
       const list = [];
       const seenUrls = new Set();
-      if (previewVideoUrl) {
-        seenUrls.add(previewVideoUrl);
-        list.push({
-          url: previewVideoUrl,
-          title: "Previewed Facebook Video",
-          tag: "Live Preview"
-        });
-      }
       if (Array.isArray(cfg.facebookVideos)) {
         cfg.facebookVideos.forEach((entry) => {
           const valid = extractFacebookVideoUrl(entry);
@@ -810,34 +748,18 @@
         });
       }
 
-      if (fbStatusText) {
-        fbStatusText.textContent =
-          "Connected to Facebook Reels & Official Page — click Play on any reel to watch directly in the website.";
-      }
-
       fbCarousel.refresh(true);
     }
 
-    if (fbPreviewForm && fbPreviewInput) {
-      fbPreviewForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const val = fbPreviewInput.value.trim();
-        if (!val) {
-          renderFacebookSlider("");
-          return;
-        }
-        const fbUrl = extractFacebookVideoUrl(val);
-        if (!fbUrl) {
-          if (fbStatusText) {
-            fbStatusText.textContent =
-              "Please paste a valid Facebook video or reel URL (e.g. https://www.facebook.com/.../videos/... or /reel/...).";
-          }
-          return;
-        }
-        renderFacebookSlider(fbUrl);
-      });
-    }
+    renderFacebookSlider();
 
-    renderFacebookSlider("");
+    // Sync in real time when edited inside toppers-manager.html portal
+    window.addEventListener("storage", (e) => {
+      if (e.key === SOCIAL_STORAGE_KEY) {
+        cfg = loadEffectiveSocialConfig();
+        renderYouTubeSlider();
+        renderFacebookSlider();
+      }
+    });
   });
 })();
