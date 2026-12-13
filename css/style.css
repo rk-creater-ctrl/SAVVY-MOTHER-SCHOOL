@@ -9851,6 +9851,15 @@ html.visited-session .preloader,
   display: block;
 }
 
+.video-media-box video {
+  width: 100%;
+  height: 100%;
+  background: #0f080a;
+  object-fit: contain;
+  display: block;
+  border: 0;
+}
+
 .video-thumb-img {
   width: 100%;
   height: 100%;

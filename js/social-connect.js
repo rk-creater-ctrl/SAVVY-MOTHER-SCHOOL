@@ -40,20 +40,49 @@
     facebookVideos: [
       {
         url: "https://www.facebook.com/reel/1982700379373306",
-        title: "Savvy Mother Campus Reel #1",
-        desc: "Click Play to watch this official Savvy Mother Facebook Reel directly inside the website.",
+        localSrc: "videos/fb-reel-1.mp4",
+        title: "Science Exhibition — Student Presentations",
+        desc: "Students present working models and scientific experiments directly inside our Savvy Mother Campus player.",
         tag: "Facebook Reel",
-        thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
+        thumb: "videos/fb-reel-1.jpg"
       },
       {
         url: "https://www.facebook.com/reel/1776402663624668",
-        title: "Savvy Mother Campus Reel #2",
-        desc: "Click Play to stream our Facebook Reel spotlight directly inside the website player.",
+        localSrc: "videos/fb-reel-2.mp4",
+        title: "Healthy Children Today, Brighter Futures Tomorrow",
+        desc: "Campus awareness assembly highlighting student health check-ups and well-being at Savvy Mother.",
         tag: "Facebook Reel",
-        thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg"
+        thumb: "videos/fb-reel-2.jpg"
       }
     ]
   };
+
+  function enrichFacebookEntries(list) {
+    if (!Array.isArray(list)) return DEFAULT_SOCIAL_CONFIG.facebookVideos;
+    return list.map((entry) => {
+      if (typeof entry === "string") {
+        const match = DEFAULT_SOCIAL_CONFIG.facebookVideos.find((d) => d.url === entry);
+        return match ? Object.assign({}, match) : { url: entry };
+      }
+      if (entry && typeof entry === "object") {
+        const match = DEFAULT_SOCIAL_CONFIG.facebookVideos.find((d) => d.url && entry.url && d.url === entry.url);
+        if (match) {
+          return Object.assign(
+            {},
+            match,
+            entry,
+            {
+              localSrc: entry.localSrc || match.localSrc,
+              thumb: entry.thumb && !/^images\/gallery\/(ASSEMBLY\/IMG-20260402-WA0083|REPUBLIC DAY\/WhatsApp Image 2026-12-05)/.test(entry.thumb)
+                ? entry.thumb
+                : match.thumb
+            }
+          );
+        }
+      }
+      return entry;
+    });
+  }
 
   function loadEffectiveSocialConfig() {
     let saved = null;
@@ -63,7 +92,9 @@
     } catch (_err) {
       saved = null;
     }
-    return Object.assign({}, DEFAULT_SOCIAL_CONFIG, window.SAVVY_SOCIAL_CONFIG || {}, saved || {});
+    const merged = Object.assign({}, DEFAULT_SOCIAL_CONFIG, window.SAVVY_SOCIAL_CONFIG || {}, saved || {});
+    merged.facebookVideos = enrichFacebookEntries(merged.facebookVideos);
+    return merged;
   }
 
   window.SAVVY_SOCIAL_CONFIG = loadEffectiveSocialConfig();
@@ -526,7 +557,8 @@
   }
 
   function buildFacebookVideoCard(entry, idx, containerTrack) {
-    const videoUrl = typeof entry === "string" ? entry : entry.url;
+    const videoUrl = (typeof entry === "string" ? entry : entry.url) || "";
+    const localSrc = (typeof entry === "object" && entry.localSrc) || "";
     const title = (typeof entry === "object" && entry.title) || "Savvy Mother Facebook Video #" + (idx + 1);
     const desc =
       (typeof entry === "object" && entry.desc) ||
@@ -566,14 +598,37 @@
     }
 
     function startInlineReel() {
-      containerTrack.querySelectorAll("iframe[data-fb-inline]").forEach((frame) => {
-        if (typeof frame._restoreCover === "function") {
-          frame._restoreCover();
+      containerTrack.querySelectorAll("iframe[data-fb-inline], video[data-fb-inline]").forEach((activeEl) => {
+        if (activeEl.tagName === "VIDEO" && typeof activeEl.pause === "function") {
+          activeEl.pause();
+        }
+        if (typeof activeEl._restoreCover === "function") {
+          activeEl._restoreCover();
         } else {
-          frame.remove();
+          activeEl.remove();
         }
       });
       media.innerHTML = "";
+
+      if (localSrc) {
+        const video = document.createElement("video");
+        video.setAttribute("data-fb-inline", "true");
+        video._restoreCover = renderCover;
+        video.src = localSrc;
+        video.poster = fallbackThumb;
+        video.controls = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.preload = "metadata";
+        video.setAttribute("controlsList", "nodownload");
+        media.appendChild(video);
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+        return;
+      }
+
       const iframe = document.createElement("iframe");
       iframe.setAttribute("data-fb-inline", "true");
       iframe._restoreCover = renderCover;
@@ -603,15 +658,16 @@
     playLinkBtn.type = "button";
     playLinkBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i> Play Here';
     playLinkBtn.addEventListener("click", startInlineReel);
-
-    const ext = createEl("a", "video-watch-link");
-    ext.href = videoUrl;
-    ext.target = "_blank";
-    ext.rel = "noopener noreferrer";
-    ext.innerHTML = 'Open on Facebook <i class="fa-solid fa-arrow-up-right-from-square"></i>';
-
     footer.appendChild(playLinkBtn);
-    footer.appendChild(ext);
+
+    if (videoUrl) {
+      const ext = createEl("a", "video-watch-link");
+      ext.href = videoUrl;
+      ext.target = "_blank";
+      ext.rel = "noopener noreferrer";
+      ext.innerHTML = 'Open on Facebook <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+      footer.appendChild(ext);
+    }
 
     body.appendChild(footer);
     card.appendChild(media);
@@ -724,13 +780,21 @@
       if (fbFollowBtn) fbFollowBtn.href = pageUrl;
 
       const list = [];
-      const seenUrls = new Set();
+      const seenKeys = new Set();
       if (Array.isArray(cfg.facebookVideos)) {
         cfg.facebookVideos.forEach((entry) => {
-          const valid = extractFacebookVideoUrl(entry);
-          if (valid && !seenUrls.has(valid)) {
-            seenUrls.add(valid);
-            list.push(typeof entry === "string" ? { url: valid } : Object.assign({}, entry, { url: valid }));
+          const validUrl = extractFacebookVideoUrl(entry);
+          const localSrc = typeof entry === "object" && entry && typeof entry.localSrc === "string"
+            ? entry.localSrc.trim()
+            : "";
+          const key = validUrl || localSrc;
+          if (key && !seenKeys.has(key)) {
+            seenKeys.add(key);
+            list.push(
+              typeof entry === "string"
+                ? { url: validUrl }
+                : Object.assign({}, entry, validUrl ? { url: validUrl } : {})
+            );
           }
         });
       }
