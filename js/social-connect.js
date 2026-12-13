@@ -1,18 +1,57 @@
 /**
  * Savvy Mother International School - Social Media Connect Controller
- * Configure your YouTube channel link/ID, YouTube video links, and Facebook
- * video/reel URLs inside window.SAVVY_SOCIAL_CONFIG below.
+ * Connected to YouTube (@DrSKSingh-ct4vq) and Facebook (savvymotherschool + Reels).
  */
 (function () {
   "use strict";
 
   window.SAVVY_SOCIAL_CONFIG = Object.assign(
     {
-      youtubeChannelUrl: "",
-      youtubeChannelId: "",
-      youtubeVideos: [],
+      youtubeChannelUrl: "https://www.youtube.com/@DrSKSingh-ct4vq",
+      youtubeChannelId: "UCX3yu4EiW3dhRQ7IEKmQWnw",
+      youtubeVideos: [
+        {
+          id: "-VjrhmGZqSI",
+          title: "How to Use IS & ARE Correctly | English Grammar & Speaking",
+          desc: "Clear spoken English grammar lesson by Dr. S.K. Singh on our official YouTube channel.",
+          date: "Spoken English",
+          tag: "YouTube Video",
+          url: "https://www.youtube.com/watch?v=-VjrhmGZqSI"
+        },
+        {
+          id: "8eH7dIvSzGI",
+          title: "Savvy Mother School Rewa — Student Spotlight",
+          desc: "Featured student short reel from Savvy Mother International School, Rewa.",
+          date: "YouTube Short",
+          tag: "YouTube Short",
+          url: "https://www.youtube.com/shorts/8eH7dIvSzGI"
+        },
+        {
+          id: "RA0g-HK912Q",
+          title: "Savvy Mother Campus Highlight (Short)",
+          desc: "Campus moment featured on our official YouTube channel (@DrSKSingh-ct4vq).",
+          date: "YouTube Short",
+          tag: "YouTube Short",
+          url: "https://www.youtube.com/shorts/RA0g-HK912Q"
+        }
+      ],
       facebookPageUrl: "https://www.facebook.com/savvymotherschool",
-      facebookVideos: []
+      facebookVideos: [
+        {
+          url: "https://www.facebook.com/reel/1982700379373306",
+          title: "Savvy Mother Campus Reel #1",
+          desc: "Click Play to watch this official Savvy Mother Facebook Reel directly inside the website.",
+          tag: "Facebook Reel",
+          thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg"
+        },
+        {
+          url: "https://www.facebook.com/reel/1776402663624668",
+          title: "Savvy Mother Campus Reel #2",
+          desc: "Click Play to stream our Facebook Reel spotlight directly inside the website player.",
+          tag: "Facebook Reel",
+          thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg"
+        }
+      ]
     },
     window.SAVVY_SOCIAL_CONFIG || {}
   );
@@ -21,57 +60,19 @@
     {
       tag: "Channel Connect Ready",
       title: "Official School YouTube Stream",
-      desc: "Paste your Savvy Mother YouTube channel link above to preview uploads live, or send your channel URL to connect permanently.",
+      desc: "Watch uploads directly from our official YouTube channel.",
       thumb: "images/gallery/ASSEMBLY/IMG-20260402-WA0064.jpg.jpeg",
-      actionLabel: "Paste Channel Link",
-      actionType: "focus-yt"
-    },
-    {
-      tag: "Cultural Showcase",
-      title: "Kathak, Music & Stage Performances",
-      desc: "Classical Kathak recitals, patriotic ensembles, festival dances, and Annual Day student spotlights.",
-      thumb: "images/gallery/KATHHAK classes/WhatsApp Image 2026-11-21 at 2.34.39 PM (1).jpeg",
-      actionLabel: "Explore Cultural Gallery",
-      actionHref: "gallery.html"
-    },
-    {
-      tag: "STEM & Robotics",
-      title: "Science Exhibition & Innovation Lab",
-      desc: "Student robotics models, working science experiments, Brainywood demonstrations, and STEM projects.",
-      thumb: "images/gallery/SCIENCE EXHIBITION/WhatsApp Image 2026-11-28 at 7.52.31 PM.jpeg",
-      actionLabel: "Visit Facilities",
-      actionHref: "facilities.html"
-    },
-    {
-      tag: "Mind & Wellness",
-      title: "International Yoga Day & Fitness Drills",
-      desc: "Morning Surya Namaskar sessions, Taekwondo belt tests, and holistic physical wellness activities.",
-      thumb: "images/gallery/YOGA DAY/yoga_day_1.jpeg",
-      actionLabel: "View Yoga Highlights",
-      actionHref: "events/yoga-day.html"
+      actionLabel: "Open YouTube Channel",
+      actionHref: "https://www.youtube.com/@DrSKSingh-ct4vq"
     }
   ];
 
   const DEFAULT_FB_SHOWCASE = [
     {
-      tag: "Community Reels",
-      title: "Republic Day & Patriotic Celebrations",
-      desc: "March-past parades, house flags, tricolor rallies, and inspiring morning assemblies shared on Facebook.",
-      thumb: "images/gallery/REPUBLIC DAY/WhatsApp Image 2026-12-05 at 8.19.04 AM.jpeg",
-      href: "https://www.facebook.com/savvymotherschool/videos"
-    },
-    {
       tag: "Campus Journeys",
       title: "Educational Tours & Excursions",
-      desc: "Guided heritage walks, outdoor team adventures, and memorable batch travel stories from campus trips.",
+      desc: "Guided heritage walks, outdoor team adventures, and memorable batch travel stories shared on Facebook.",
       thumb: "images/gallery/TRIP/trip_1.jpeg",
-      href: "https://www.facebook.com/savvymotherschool/videos"
-    },
-    {
-      tag: "Joyful Milestones",
-      title: "First Day of School & Campus Life",
-      desc: "Welcoming new learners, colorful classroom themes, and warm teacher-student bonding moments.",
-      thumb: "images/gallery/FIRST DAY OF SCHOOL/IMG-20260401-WA0111.jpg.jpeg",
       href: "https://www.facebook.com/savvymotherschool/videos"
     }
   ];
@@ -151,7 +152,8 @@
   }
 
   function extractFacebookVideoUrl(input) {
-    const url = safeHttpUrl(input);
+    const raw = typeof input === "string" ? input : (input && input.url) || "";
+    const url = safeHttpUrl(raw);
     if (!url) return "";
     if (!/(facebook\.com|fb\.watch)/i.test(url)) return "";
     if (/(\/videos\/|\/reel\/|\/watch\/|fb\.watch\/|video\.php)/i.test(url)) {
@@ -165,7 +167,7 @@
     const rssUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + encodeURIComponent(channelId);
     const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4500);
+    const timer = setTimeout(() => controller.abort(), 4000);
     try {
       const res = await fetch(apiUrl, { signal: controller.signal });
       clearTimeout(timer);
@@ -303,37 +305,53 @@
   function buildYouTubeVideoCard(item, containerTrack) {
     const card = createEl("article", "video-slide-card");
     const media = createEl("div", "video-media-box");
-    const thumb = createEl("img", "video-thumb-img");
-    thumb.src = "https://i.ytimg.com/vi/" + encodeURIComponent(item.id) + "/hqdefault.jpg";
-    thumb.alt = item.title || "Savvy Mother YouTube video";
-    thumb.loading = "lazy";
 
-    const overlay = createEl("div", "video-thumb-overlay");
-    const pill = createEl("span", "video-slot-pill", "YouTube Video");
-    const playBtn = createEl("button", "video-play-trigger yt-btn");
-    playBtn.type = "button";
-    playBtn.setAttribute("aria-label", "Play " + (item.title || "video"));
-    playBtn.innerHTML = '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
+    function renderPoster() {
+      media.innerHTML = "";
+      const thumb = createEl("img", "video-thumb-img");
+      thumb.src = "https://i.ytimg.com/vi/" + encodeURIComponent(item.id) + "/hqdefault.jpg";
+      thumb.alt = item.title || "Savvy Mother YouTube video";
+      thumb.loading = "lazy";
 
-    playBtn.addEventListener("click", () => {
-      // Stop any previously active inline players inside this slider
+      const overlay = createEl("div", "video-thumb-overlay");
+      const pill = createEl("span", "video-slot-pill", item.tag || "YouTube Video");
+      const playBtn = createEl("button", "video-play-trigger yt-btn");
+      playBtn.type = "button";
+      playBtn.setAttribute("aria-label", "Play " + (item.title || "video") + " on website");
+      playBtn.innerHTML = '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
+
+      playBtn.addEventListener("click", startInlinePlayer);
+      overlay.addEventListener("click", (e) => {
+        if (e.target !== playBtn) startInlinePlayer();
+      });
+      overlay.style.cursor = "pointer";
+
+      overlay.appendChild(playBtn);
+      media.appendChild(thumb);
+      media.appendChild(pill);
+      media.appendChild(overlay);
+    }
+
+    function startInlinePlayer() {
       containerTrack.querySelectorAll("iframe[data-yt-inline]").forEach((frame) => {
-        frame.remove();
+        if (typeof frame._restoreCover === "function") {
+          frame._restoreCover();
+        } else {
+          frame.remove();
+        }
       });
       media.innerHTML = "";
       const iframe = document.createElement("iframe");
       iframe.setAttribute("data-yt-inline", "true");
+      iframe._restoreCover = renderPoster;
       iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(item.id) + "?autoplay=1&rel=0";
       iframe.title = item.title || "Savvy Mother YouTube Video";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
       media.appendChild(iframe);
-    });
+    }
 
-    overlay.appendChild(playBtn);
-    media.appendChild(thumb);
-    media.appendChild(pill);
-    media.appendChild(overlay);
+    renderPoster();
 
     const body = createEl("div", "video-card-body");
     const meta = createEl("div", "video-card-meta");
@@ -341,13 +359,13 @@
     meta.appendChild(createEl("span", "", item.date || "Video"));
 
     const h3 = createEl("h3", "", item.title || "Campus Highlight Video");
-    const p = createEl("p", "", item.desc || "Click Play to stream this official campus video directly inside the slider.");
+    const p = createEl("p", "", item.desc || "Click Play to stream this official campus video directly inside the website.");
 
     const footer = createEl("div", "video-card-footer");
     const watchBtn = createEl("button", "video-watch-link");
     watchBtn.type = "button";
     watchBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i> Play Here';
-    watchBtn.addEventListener("click", () => playBtn.click());
+    watchBtn.addEventListener("click", startInlinePlayer);
 
     const extLink = createEl("a", "video-watch-link");
     extLink.href = item.url || "https://www.youtube.com/watch?v=" + encodeURIComponent(item.id);
@@ -381,14 +399,14 @@
     const body = createEl("div", "video-card-body");
     const meta = createEl("div", "video-card-meta");
     meta.appendChild(createEl("span", "", "Official Channel Playlist"));
-    meta.appendChild(createEl("span", "", "Live Sync"));
+    meta.appendChild(createEl("span", "", "All Uploads"));
 
     const h3 = createEl("h3", "", title);
-    const p = createEl("p", "", "Browse recent uploads sequentially inside the embedded channel playlist player.");
+    const p = createEl("p", "", "Browse all channel uploads sequentially inside the embedded YouTube playlist player.");
 
     const footer = createEl("div", "video-card-footer");
     const ext = createEl("a", "video-watch-link");
-    ext.href = channelUrl || "https://www.youtube.com";
+    ext.href = channelUrl || "https://www.youtube.com/@DrSKSingh-ct4vq";
     ext.target = "_blank";
     ext.rel = "noopener noreferrer";
     ext.innerHTML = 'Open Full Channel <i class="fa-solid fa-arrow-up-right-from-square"></i>';
@@ -404,7 +422,7 @@
     return card;
   }
 
-  function buildShowcaseCard(item, isFacebook, onFocusInput) {
+  function buildShowcaseCard(item, isFacebook) {
     const card = createEl("article", "video-slide-card");
     const media = createEl("div", "video-media-box");
     const img = createEl("img", "video-thumb-img");
@@ -419,11 +437,6 @@
     iconBadge.innerHTML = isFacebook
       ? '<i class="fa-brands fa-facebook-f"></i>'
       : '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
-
-    if (item.actionType === "focus-yt" && typeof onFocusInput === "function") {
-      overlay.style.cursor = "pointer";
-      overlay.addEventListener("click", onFocusInput);
-    }
     overlay.appendChild(iconBadge);
 
     media.appendChild(img);
@@ -440,24 +453,16 @@
     body.appendChild(createEl("p", "", item.desc));
 
     const footer = createEl("div", "video-card-footer");
-    if (item.actionType === "focus-yt" && typeof onFocusInput === "function") {
-      const btn = createEl("button", "video-watch-link");
-      btn.type = "button";
-      btn.innerHTML = '<i class="fa-solid fa-link"></i> ' + (item.actionLabel || "Connect Link");
-      btn.addEventListener("click", onFocusInput);
-      footer.appendChild(btn);
-    } else {
-      const link = createEl("a", "video-watch-link");
-      link.href = item.href || item.actionHref || "#";
-      if (/^https?:\/\//.test(link.href)) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-      link.innerHTML =
-        (item.actionLabel || "Watch on Facebook") +
-        ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
-      footer.appendChild(link);
+    const link = createEl("a", "video-watch-link");
+    link.href = item.href || item.actionHref || "#";
+    if (/^https?:\/\//.test(link.href)) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
     }
+    link.innerHTML =
+      (item.actionLabel || "Watch on Facebook") +
+      ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+    footer.appendChild(link);
 
     body.appendChild(footer);
     card.appendChild(media);
@@ -508,36 +513,92 @@
     return card;
   }
 
-  function buildFacebookVideoCard(videoUrl, idx) {
+  function buildFacebookVideoCard(entry, idx, containerTrack) {
+    const videoUrl = typeof entry === "string" ? entry : entry.url;
+    const title = (typeof entry === "object" && entry.title) || "Savvy Mother Facebook Video #" + (idx + 1);
+    const desc =
+      (typeof entry === "object" && entry.desc) ||
+      "Click Play to watch this Savvy Mother Facebook video directly inside the website.";
+    const tag = (typeof entry === "object" && entry.tag) || "Facebook Reel";
+    const fallbackThumb =
+      (typeof entry === "object" && entry.thumb) ||
+      "images/gallery/ASSEMBLY/IMG-20260402-WA0083.jpg.jpeg";
+
     const card = createEl("article", "video-slide-card");
-    const media = createEl("div", "video-media-box");
-    const iframe = document.createElement("iframe");
-    iframe.src =
-      "https://www.facebook.com/plugins/video.php?href=" +
-      encodeURIComponent(videoUrl) +
-      "&show_text=false&width=560";
-    iframe.title = "Savvy Mother Facebook Video " + (idx + 1);
-    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-    media.appendChild(iframe);
+    const media = createEl("div", "video-media-box fb-video-box");
+
+    function renderCover() {
+      media.innerHTML = "";
+      const img = createEl("img", "video-thumb-img");
+      img.src = fallbackThumb;
+      img.alt = title;
+      img.loading = "lazy";
+
+      const pill = createEl("span", "video-slot-pill", tag);
+      const overlay = createEl("div", "video-thumb-overlay");
+      const playBtn = createEl("button", "video-play-trigger fb-btn");
+      playBtn.type = "button";
+      playBtn.setAttribute("aria-label", "Play " + title + " on website");
+      playBtn.innerHTML = '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
+
+      playBtn.addEventListener("click", startInlineReel);
+      overlay.addEventListener("click", (e) => {
+        if (e.target !== playBtn) startInlineReel();
+      });
+      overlay.style.cursor = "pointer";
+
+      overlay.appendChild(playBtn);
+      media.appendChild(img);
+      media.appendChild(pill);
+      media.appendChild(overlay);
+    }
+
+    function startInlineReel() {
+      containerTrack.querySelectorAll("iframe[data-fb-inline]").forEach((frame) => {
+        if (typeof frame._restoreCover === "function") {
+          frame._restoreCover();
+        } else {
+          frame.remove();
+        }
+      });
+      media.innerHTML = "";
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("data-fb-inline", "true");
+      iframe._restoreCover = renderCover;
+      iframe.src =
+        "https://www.facebook.com/plugins/video.php?href=" +
+        encodeURIComponent(videoUrl) +
+        "&show_text=false&autoplay=true&width=500&t=0";
+      iframe.title = title;
+      iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      media.appendChild(iframe);
+    }
+
+    renderCover();
 
     const body = createEl("div", "video-card-body");
     const meta = createEl("div", "video-card-meta");
-    meta.appendChild(createEl("span", "", "Facebook Video"));
-    meta.appendChild(createEl("span", "", "Clip #" + (idx + 1)));
+    meta.appendChild(createEl("span", "", "Savvy Mother Facebook"));
+    meta.appendChild(createEl("span", "", tag));
 
     body.appendChild(meta);
-    body.appendChild(createEl("h3", "", "Campus Video Spotlight #" + (idx + 1)));
-    body.appendChild(
-      createEl("p", "", "Watch the embedded Savvy Mother Facebook video or open it directly on Facebook.")
-    );
+    body.appendChild(createEl("h3", "", title));
+    body.appendChild(createEl("p", "", desc));
 
     const footer = createEl("div", "video-card-footer");
+    const playLinkBtn = createEl("button", "video-watch-link");
+    playLinkBtn.type = "button";
+    playLinkBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i> Play Here';
+    playLinkBtn.addEventListener("click", startInlineReel);
+
     const ext = createEl("a", "video-watch-link");
     ext.href = videoUrl;
     ext.target = "_blank";
     ext.rel = "noopener noreferrer";
     ext.innerHTML = 'Open on Facebook <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+
+    footer.appendChild(playLinkBtn);
     footer.appendChild(ext);
 
     body.appendChild(footer);
@@ -565,12 +626,6 @@
       dotsId: "ytCarouselDots"
     });
 
-    function focusYtInput() {
-      if (!ytPreviewInput) return;
-      ytPreviewInput.focus();
-      ytPreviewInput.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
     async function renderYouTubeSlider(overrideInput) {
       if (!ytTrack) return;
       ytTrack.innerHTML = "";
@@ -588,14 +643,17 @@
       }
 
       const addedCards = [];
+      const seenIds = new Set();
 
       if (parsedOverride && parsedOverride.type === "video") {
+        seenIds.add(parsedOverride.videoId);
         addedCards.push(
           buildYouTubeVideoCard(
             {
               id: parsedOverride.videoId,
               title: "Previewed YouTube Video",
               date: "Live Preview",
+              tag: "Live Preview",
               url: parsedOverride.url
             },
             ytTrack
@@ -613,27 +671,12 @@
         );
       }
 
-      if (effectiveChannelId && effectiveChannelId.startsWith("UC")) {
-        const uploadsPlaylist = "UU" + effectiveChannelId.slice(2);
-        addedCards.push(
-          buildYouTubePlaylistCard(
-            uploadsPlaylist,
-            "Latest Channel Uploads Player",
-            effectiveChannelUrl || "https://www.youtube.com/channel/" + effectiveChannelId
-          )
-        );
-
-        const feedVideos = await fetchYouTubeFeedVideos(effectiveChannelId);
-        feedVideos.forEach((v) => {
-          addedCards.push(buildYouTubeVideoCard(v, ytTrack));
-        });
-      }
-
-      if (Array.isArray(cfg.youtubeVideos)) {
+      if (!parsedOverride && Array.isArray(cfg.youtubeVideos)) {
         cfg.youtubeVideos.forEach((entry, idx) => {
           const item = typeof entry === "string" ? { id: extractYouTubeVideoId(entry), url: entry } : entry;
           const id = extractYouTubeVideoId(item.id || item.url || "");
-          if (!id) return;
+          if (!id || seenIds.has(id)) return;
+          seenIds.add(id);
           addedCards.push(
             buildYouTubeVideoCard(
               {
@@ -641,12 +684,31 @@
                 title: item.title || "Savvy Mother Highlight #" + (idx + 1),
                 desc: item.desc || "",
                 date: item.date || "Featured",
+                tag: item.tag || "YouTube Video",
                 url: item.url || "https://www.youtube.com/watch?v=" + id
               },
               ytTrack
             )
           );
         });
+      }
+
+      if (effectiveChannelId && effectiveChannelId.startsWith("UC")) {
+        const feedVideos = await fetchYouTubeFeedVideos(effectiveChannelId);
+        feedVideos.forEach((v) => {
+          if (seenIds.has(v.id)) return;
+          seenIds.add(v.id);
+          addedCards.push(buildYouTubeVideoCard(v, ytTrack));
+        });
+
+        const uploadsPlaylist = "UU" + effectiveChannelId.slice(2);
+        addedCards.push(
+          buildYouTubePlaylistCard(
+            uploadsPlaylist,
+            "Channel Uploads Playlist (@DrSKSingh-ct4vq)",
+            effectiveChannelUrl || "https://www.youtube.com/channel/" + effectiveChannelId
+          )
+        );
       }
 
       if (addedCards.length > 0) {
@@ -657,20 +719,15 @@
         }
         if (ytStatusText) {
           ytStatusText.textContent =
-            "YouTube channel connected — streaming " + addedCards.length + " slider item(s).";
+            "Connected to @DrSKSingh-ct4vq — click any video below to play directly on the website.";
         }
       } else {
         DEFAULT_YT_SHOWCASE.forEach((item) => {
-          ytTrack.appendChild(buildShowcaseCard(item, false, focusYtInput));
+          ytTrack.appendChild(buildShowcaseCard(item, false));
         });
         if (ytStatusDot) {
           ytStatusDot.classList.remove("live");
           ytStatusDot.classList.add("ready");
-        }
-        if (ytStatusText) {
-          ytStatusText.textContent = parsedOverride && parsedOverride.type === "channelUrl"
-            ? "Channel handle linked (" + parsedOverride.url + "). Paste any YouTube video/playlist/UC channel ID to load playable slides."
-            : "Channel connect slot ready — waiting for your official YouTube channel link (or paste a channel/video URL to preview).";
         }
       }
 
@@ -721,22 +778,32 @@
       if (fbFollowBtn) fbFollowBtn.href = pageUrl;
 
       const list = [];
-      if (previewVideoUrl) list.push(previewVideoUrl);
+      const seenUrls = new Set();
+      if (previewVideoUrl) {
+        seenUrls.add(previewVideoUrl);
+        list.push({
+          url: previewVideoUrl,
+          title: "Previewed Facebook Video",
+          tag: "Live Preview"
+        });
+      }
       if (Array.isArray(cfg.facebookVideos)) {
-        cfg.facebookVideos.forEach((v) => {
-          const valid = extractFacebookVideoUrl(v);
-          if (valid && list.indexOf(valid) === -1) list.push(valid);
+        cfg.facebookVideos.forEach((entry) => {
+          const valid = extractFacebookVideoUrl(entry);
+          if (valid && !seenUrls.has(valid)) {
+            seenUrls.add(valid);
+            list.push(typeof entry === "string" ? { url: valid } : Object.assign({}, entry, { url: valid }));
+          }
         });
       }
 
-      list.forEach((videoUrl, idx) => {
-        fbTrack.appendChild(buildFacebookVideoCard(videoUrl, idx));
+      list.forEach((entry, idx) => {
+        fbTrack.appendChild(buildFacebookVideoCard(entry, idx, fbTrack));
       });
 
-      // Live official Facebook Page timeline/videos embed card
+      // Official Facebook Page timeline/videos embed card
       fbTrack.appendChild(buildFacebookPagePluginCard(pageUrl));
 
-      // Keep slider balanced with authentic Savvy Mother video hub highlights
       if (fbTrack.children.length < 4) {
         DEFAULT_FB_SHOWCASE.forEach((item) => {
           fbTrack.appendChild(buildShowcaseCard(item, true));
@@ -745,9 +812,7 @@
 
       if (fbStatusText) {
         fbStatusText.textContent =
-          list.length > 0
-            ? "Connected to Savvy Mother Facebook Page + " + list.length + " featured Facebook video clip(s)."
-            : "Connected to facebook.com/savvymotherschool — paste any public Facebook Video or Reel URL to preview in the slider.";
+          "Connected to Facebook Reels & Official Page — click Play on any reel to watch directly in the website.";
       }
 
       fbCarousel.refresh(true);
