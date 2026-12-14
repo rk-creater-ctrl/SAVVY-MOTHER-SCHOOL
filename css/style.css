@@ -10390,3 +10390,134 @@ body:not(.inner-page) .header:not(.scrolled) .nav-dropdown.has-active > .nav-dro
     animation: none !important;
   }
 }
+
+/* =========================================================
+   VIBRANT SHADED HERO BANNERS (MANAGING DIRECTOR & PRINCIPAL)
+========================================================= */
+.inner-hero.hero-vibrant-director {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(251, 191, 36, 0.56) 0%, rgba(251, 191, 36, 0) 48%),
+    radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.52) 0%, rgba(244, 63, 94, 0) 54%),
+    linear-gradient(125deg, #5e0d24 0%, #a71935 36%, #d9264c 68%, #f59e0b 100%);
+}
+
+.inner-hero.hero-vibrant-principal {
+  background:
+    radial-gradient(circle at 84% 22%, rgba(245, 158, 11, 0.5) 0%, rgba(245, 158, 11, 0) 46%),
+    radial-gradient(circle at 20% 85%, rgba(168, 85, 247, 0.42) 0%, rgba(168, 85, 247, 0) 52%),
+    linear-gradient(125deg, #3b0f3f 0%, #831843 34%, #be123c 66%, #ea580c 100%);
+}
+
+.inner-hero.hero-vibrant-director::before,
+.inner-hero.hero-vibrant-principal::before {
+  background: linear-gradient(
+    90deg,
+    rgba(32, 6, 18, 0.34) 0%,
+    rgba(32, 6, 18, 0.14) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.inner-hero.hero-vibrant-director::after,
+.inner-hero.hero-vibrant-principal::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 163, 0.28) 0%, rgba(255, 232, 163, 0) 70%);
+  pointer-events: none;
+}
+
+.inner-hero.hero-vibrant-director h1,
+.inner-hero.hero-vibrant-principal h1 {
+  text-shadow: 0 8px 26px rgba(24, 4, 12, 0.28);
+}
+
+.inner-hero.hero-vibrant-director p:last-child,
+.inner-hero.hero-vibrant-principal p:last-child {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Compact 2x2 Why Choose Us Grid (fits one screen on about/school.html) */
+.why-choose-section.why-choose-compact {
+  padding: 44px 0 48px !important;
+}
+
+.why-choose-compact .why-choose-header {
+  margin-bottom: 24px !important;
+}
+
+.why-choose-compact .why-choose-title {
+  font-size: clamp(28px, 3vw, 38px) !important;
+  margin-bottom: 4px !important;
+}
+
+.why-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.why-compact-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid #a71935;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.why-compact-card.green { border-top-color: #16a34a; }
+.why-compact-card.pink { border-top-color: #e11d48; }
+.why-compact-card.teal { border-top-color: #0d9488; }
+
+.why-compact-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.why-compact-top .why-timeline-node {
+  position: static;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+.why-compact-card .why-timeline-badge {
+  margin-bottom: 3px;
+}
+
+.why-compact-card .why-timeline-title {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.why-compact-card .why-timeline-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.why-compact-card .why-timeline-tags {
+  margin-top: auto;
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .why-compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
