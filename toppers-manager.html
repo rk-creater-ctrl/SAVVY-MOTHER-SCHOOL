@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
   <link rel="stylesheet" href="css/style.css?v=46.0">
 
   <style>
@@ -844,7 +845,7 @@
   <!-- PASSWORD GATE SCREEN (PASSWORD: savvy) -->
   <div id="managerLockOverlay" class="manager-lock-screen">
     <div class="manager-lock-box">
-      <img src="images/logo.png" alt="School Logo" class="manager-lock-logo" onerror="this.src='https://ui-avatars.com/api/?name=Savvy+Mother&background=a71930&color=fff'">
+      <img src="images/logo.png" alt="School Logo" class="manager-lock-logo" onerror="this.src='https://ui-avatars.com/api/?name=Savvy+Mother&background=a71930&color=fff'" decoding="async" loading="lazy">
       <div class="manager-lock-badge"><i class="fa-solid fa-lock"></i> Protected Panel</div>
       <h2>Class Toppers Manager</h2>
       <p>Enter the admin password to view and manage student class toppers.</p>
@@ -876,7 +877,7 @@
   <header class="admin-nav" id="adminMainHeader" style="display:none;">
     <div class="admin-nav-inner">
       <a href="index.html" class="admin-brand">
-        <img src="images/logo.png" alt="Savvy Mother School Logo" onerror="this.src='https://ui-avatars.com/api/?name=Savvy+Mother&background=a71930&color=fff'">
+        <img src="images/logo.png" alt="Savvy Mother School Logo" onerror="this.src='https://ui-avatars.com/api/?name=Savvy+Mother&background=a71930&color=fff'" decoding="async" loading="lazy">
         <div class="admin-brand-info">
           <h1>Savvy Mother International School</h1>
           <span>Class Toppers &amp; Achievers Manager</span>
@@ -947,7 +948,7 @@
 
           <!-- Student Photo Uploader & Live Preview -->
           <div class="photo-upload-wrap">
-            <img src="https://ui-avatars.com/api/?name=Student+Photo&background=f1f5f9&color=64748b&size=150" alt="Preview" class="photo-preview-avatar" id="photoPreview">
+            <img src="https://ui-avatars.com/api/?name=Student+Photo&background=f1f5f9&color=64748b&size=150" alt="Preview" class="photo-preview-avatar" id="photoPreview" decoding="async" loading="lazy">
             <div class="photo-upload-buttons">
               <label class="file-input-btn">
                 <i class="fa-solid fa-camera"></i> Upload Photo (Device)
@@ -1591,7 +1592,7 @@
         return `
           <div class="topper-admin-card ${isEditing ? 'editing' : ''}" data-id="${s.id}">
             <div class="topper-card-top">
-              <img src="${photoUrl}" alt="${s.name}" class="topper-card-avatar" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=0e3a80&color=fff&size=120'">
+              <img src="${photoUrl}" alt="${s.name}" class="topper-card-avatar" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=0e3a80&color=fff&size=120'" decoding="async" loading="lazy">
               <div class="topper-card-info">
                 <h4>${s.name}</h4>
                 <span class="topper-card-class"><i class="fa-solid fa-graduation-cap"></i> ${s.class}</span>

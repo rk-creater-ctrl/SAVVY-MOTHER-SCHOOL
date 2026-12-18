@@ -18,16 +18,16 @@ document.addEventListener("DOMContentLoaded", () => {
             if (preloader && preloader.parentNode) {
               preloader.parentNode.removeChild(preloader);
             }
-          }, 800);
+          }, 380);
         }
       };
 
       if (document.readyState === "complete") {
-        setTimeout(hidePreloader, 350);
+        setTimeout(hidePreloader, 550);
       } else {
-        window.addEventListener("load", () => setTimeout(hidePreloader, 350), { once: true });
-        // Fallback safety: guarantee preloader dismissal after 1.2s max
-        setTimeout(hidePreloader, 1200);
+        window.addEventListener("load", () => setTimeout(hidePreloader, 550), { once: true });
+        // Guarantee total intro animation finishes within ~1 second
+        setTimeout(hidePreloader, 650);
       }
     }
   } else {
@@ -559,6 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Annual Day & Cultural Function", desc: "Stage dramas, classical dances, pyramids and annual felicitation", url: root + "events/annual-function.html", badge: "Events", class: "badge-events" },
     { title: "Teachers' Day Celebration", desc: "Student tributes, keepsakes and gratitude for mentors", url: root + "events/teachers-day.html", badge: "Events", class: "badge-events" },
     { title: "Kargil Vijay Diwas", desc: "Patriotic Tricolour rally and salute to armed forces", url: root + "events/kargil-day.html", badge: "Events", class: "badge-events" },
+    { title: "Indo-Pak Vijay Diwas", desc: "16 December 1971 victory remembrance and salute to Indian Armed Forces", url: root + "events/indo-pak-vijay-diwas.html", badge: "Events", class: "badge-events" },
     { title: "Krishna Janmashtami", desc: "Radha-Krishna early-years tableaux and devotional festivities", url: root + "events/janmashtami.html", badge: "Events", class: "badge-events" },
     { title: "Garba & Dandiya Night", desc: "Navratri traditional folk attire and courtyard dandiya dance", url: root + "events/garba.html", badge: "Events", class: "badge-events" },
     { title: "Raksha Bandhan Celebration", desc: "Handmade rakhis and sacred classroom bond of care", url: root + "events/raksha-bandhan.html", badge: "Events", class: "badge-events" },

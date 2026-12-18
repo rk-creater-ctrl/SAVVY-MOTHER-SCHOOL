@@ -85,8 +85,8 @@ html.visited-session .preloader,
     place-items: center;
     color: white;
     background: var(--red);
-    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
-    animation: autoDismissPreloader 2s forwards ease-in-out;
+    transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.35s ease;
+    animation: autoDismissPreloader 1s forwards ease-in-out;
 }
 
 .preloader.hide {
@@ -97,7 +97,7 @@ html.visited-session .preloader,
 }
 
 @keyframes autoDismissPreloader {
-    0%, 75% {
+    0%, 65% {
         opacity: 1;
         pointer-events: all;
     }
@@ -160,7 +160,7 @@ html.visited-session .preloader,
     background: white;
     transform: translateX(-100%);
 
-    animation: loaderAnimation 1.4s forwards;
+    animation: loaderAnimation 0.6s forwards;
 }
 
 @keyframes loaderAnimation {
@@ -2897,11 +2897,11 @@ html.visited-session .preloader,
 
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
 
     transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
+        opacity 0.45s ease,
+        transform 0.45s ease;
 }
 
 .reveal.show {
@@ -9529,6 +9529,12 @@ html.visited-session .preloader,
   box-shadow: 0 8px 22px rgba(24, 119, 242, 0.28);
 }
 
+.social-jump-pill.ig {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(221, 42, 123, 0.28);
+}
+
 .social-jump-pill:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
@@ -9548,6 +9554,11 @@ html.visited-session .preloader,
   background: #f6f8fc;
   border-top: 1px solid #e6ebf5;
   border-bottom: 1px solid #e6ebf5;
+}
+
+.social-slider-section.instagram-band {
+  background: #fff9fc;
+  border-bottom: 1px solid #f2e2eb;
 }
 
 .social-section-head {
@@ -9586,6 +9597,17 @@ html.visited-session .preloader,
   background: rgba(24, 119, 242, 0.1);
   color: #1558b8;
   border: 1px solid rgba(24, 119, 242, 0.2);
+}
+
+.social-platform-badge.ig {
+  background: rgba(221, 42, 123, 0.1);
+  color: #be185d;
+  border: 1px solid rgba(221, 42, 123, 0.22);
+}
+
+.social-follow-btn.ig {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  box-shadow: 0 8px 20px rgba(221, 42, 123, 0.26);
 }
 
 .social-section-brand h2 {
