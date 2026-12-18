@@ -374,6 +374,18 @@
       <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/datascience-slider.jpg</image:loc>
       <image:title>Data Science &amp; Robotics Lab</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/gallery/SCIENCE%20EXHIBITION/482981243_1174781114340886_2173850766663438416_n.jpg</image:loc>
+      <image:title>Coding &amp; Robotics Hardware Team</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/gallery/SCIENCE%20EXHIBITION/484044744_1174780894340908_7846760486832958458_n.jpg</image:loc>
+      <image:title>Smartphone-Controlled 4-Wheel Robot Rover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/gallery/SCIENCE%20EXHIBITION/484070642_1174781024340895_6783065974783301100_n.jpg</image:loc>
+      <image:title>STEM &amp; Robotics Engineering Squad</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/calendar.html</loc>
@@ -714,6 +726,14 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/gallery/Indo-Pak/WhatsApp%20Image%202026-12-17%20at%203.22.05%20PM.jpeg</image:loc>
+      <image:title>Indo-Pak Vijay Diwas Tribute</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/gallery/Indo-Pak/WhatsApp%20Image%202026-12-17%20at%203.22.14%20PM.jpeg</image:loc>
+      <image:title>Indo-Pak Vijay Diwas Tricolour Convoy</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/events/marathon.html</loc>

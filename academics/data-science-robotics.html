@@ -408,6 +408,40 @@
       </div>
     </section>
 
+    <!-- ROBOTICS & AI SHOWCASE PHOTOS -->
+    <section class="section" id="robotics-gallery">
+      <div class="container">
+        <div class="center-heading reveal">
+          <p class="eyebrow">Student Robotics Prototypes</p>
+          <h2>Data Science &amp; Robotics Lab Moments</h2>
+          <p>Click any photograph below to view our student robotics builds full-size.</p>
+        </div>
+        <div class="gallery-page-grid">
+          <article class="gallery-page-item reveal" data-title="Coding &amp; Robotics Hardware Team">
+            <img src="../images/gallery/SCIENCE EXHIBITION/482981243_1174781114340886_2173850766663438416_n.jpg" alt="Savvy Mother students presenting laptops and robotics prototypes with mentor" loading="lazy" decoding="async">
+            <div class="gallery-page-info">
+              <small>Data Science &amp; Robotics</small>
+              <h3>Coding &amp; Robotics Hardware Team</h3>
+            </div>
+          </article>
+          <article class="gallery-page-item reveal" data-title="Smartphone-Controlled 4-Wheel Robot Rover">
+            <img src="../images/gallery/SCIENCE EXHIBITION/484044744_1174780894340908_7846760486832958458_n.jpg" alt="Students testing wireless 4-wheel robot car prototype on campus" loading="lazy" decoding="async" style="object-position: center 42%;">
+            <div class="gallery-page-info">
+              <small>Data Science &amp; Robotics</small>
+              <h3>Smartphone-Controlled Robot Rover</h3>
+            </div>
+          </article>
+          <article class="gallery-page-item reveal" data-title="Girls STEM &amp; Robotics Engineering Squad">
+            <img src="../images/gallery/SCIENCE EXHIBITION/484070642_1174781024340895_6783065974783301100_n.jpg" alt="Savvy Mother girls presenting their custom robotics car prototype" loading="lazy" decoding="async">
+            <div class="gallery-page-info">
+              <small>Data Science &amp; Robotics</small>
+              <h3>STEM &amp; Robotics Engineering Squad</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="cta-banner">
       <div class="cta-banner-content">
         <div>
@@ -698,7 +732,52 @@
     </div>
   </footer>
 
+  <!-- Lightbox Viewer Modal -->
+  <div class="campus-viewer" id="campusViewer" style="display:none;">
+    <div class="campus-viewer-overlay"></div>
+    <div class="campus-viewer-box">
+      <button class="campus-viewer-close" type="button" aria-label="Close image viewer">&times;</button>
+      <img id="campusViewerImage" src="" alt="Robotics showcase photograph">
+      <h3 id="campusViewerTitle">Robotics Moment</h3>
+    </div>
+  </div>
+
   <script defer src="../js/script.js?v=47.0"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(".gallery-page-item");
+      const viewer = document.getElementById("campusViewer");
+      const vImg = document.getElementById("campusViewerImage");
+      const vTitle = document.getElementById("campusViewerTitle");
+      const closeBtn = document.querySelector(".campus-viewer-close");
+      const overlay = document.querySelector(".campus-viewer-overlay");
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          const img = item.querySelector("img");
+          const title = item.dataset.title || "Robotics Showcase";
+          if (!img || !viewer) return;
+          vImg.src = img.src;
+          vImg.alt = img.alt;
+          vTitle.textContent = title;
+          viewer.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      const closeV = () => {
+        if (!viewer) return;
+        viewer.classList.remove("active");
+        document.body.style.overflow = "";
+      };
+
+      if (closeBtn) closeBtn.addEventListener("click", closeV);
+      if (overlay) overlay.addEventListener("click", closeV);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeV();
+      });
+    });
+  </script>
 
     <!-- Floating Contact & Social Actions -->
   <aside class="floating-actions" aria-label="Quick contact and social channels">
