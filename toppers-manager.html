@@ -904,7 +904,7 @@
     <section class="admin-header-card">
       <div class="admin-header-text">
         <h2>Class Toppers Management Panel</h2>
-        <p>Easily edit, update, or add class toppers year by year. Specify the student's <strong>name</strong>, <strong>class</strong>, and <strong>photo</strong>. All changes update instantly on the live school website.</p>
+        <p>Edit student names, classes, and photos. Connect your one-time <strong>GitHub Sync Key</strong> below so every change publishes to <code>data/toppers.json</code> and appears globally on <strong>all phones &amp; computers</strong>.</p>
       </div>
       <div class="admin-header-stats">
         <div class="stat-pill">
@@ -915,6 +915,46 @@
           <span class="val" id="statTotalCount">0</span>
           <span class="lbl">All-Time Toppers</span>
         </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL ALL-DEVICE SYNC BAR -->
+    <section class="year-bar" id="globalSyncBar" style="background: linear-gradient(135deg, #fffdf9 0%, #fff5f6 100%); border: 1.5px solid rgba(167, 25, 48, 0.22); flex-direction: column; align-items: stretch; gap: 12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="globalSyncBadge" style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;">
+            <i class="fa-solid fa-globe"></i> Global Sync Ready
+          </span>
+          <span id="globalSyncMsg" style="font-size:12.5px; color:#475569; font-weight:600;">
+            Loaded from global <code>data/toppers.json</code>.
+          </span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-admin-nav btn-outline" id="btnToggleSyncKey" style="font-size:12px; padding:7px 12px;">
+            <i class="fa-solid fa-key"></i> GitHub Sync Key
+          </button>
+          <button type="button" class="btn-admin-nav btn-outline" id="btnDownloadGlobalJson" style="font-size:12px; padding:7px 12px;" title="Download data/toppers.json for manual commit">
+            <i class="fa-solid fa-file-code"></i> Download toppers.json
+          </button>
+          <button type="button" class="btn-admin-nav btn-primary" id="btnPublishGlobal" style="font-size:12.5px; padding:8px 16px;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Globally (All Devices)
+          </button>
+        </div>
+      </div>
+
+      <div id="syncKeyPanel" style="display:none; padding-top:12px; border-top:1px dashed rgba(167,25,48,0.2);">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <input type="password" id="githubTokenInput" class="form-control" placeholder="Paste GitHub Fine-Grained Token (Contents: Read &amp; Write on rk-creater-ctrl/SAVVY-MOTHER-SCHOOL)" style="flex:1; min-width:260px; font-size:12.5px;" autocomplete="off">
+          <button type="button" id="btnSaveSyncKey" class="btn-save" style="width:auto; padding:9px 16px; font-size:12.5px;">
+            <i class="fa-solid fa-floppy-disk"></i> Save Key on Device
+          </button>
+          <button type="button" id="btnClearSyncKey" class="btn-admin-nav btn-outline" style="color:#dc2626; font-size:12px; padding:8px 12px;">
+            Clear Key
+          </button>
+        </div>
+        <small style="display:block; margin-top:6px; font-size:11.5px; color:#64748b; line-height:1.5;">
+          One-time setup on each admin phone/PC: create a GitHub Fine-Grained Token (<code>github.com/settings/tokens?type=beta</code>) with <strong>Repository → SAVVY-MOTHER-SCHOOL → Contents: Read &amp; Write</strong>. Your key stays privately inside this browser only — never stored in website code. Once saved, edits push directly to <code>data/toppers.json</code> for everyone worldwide.
+        </small>
       </div>
     </section>
 
@@ -1181,6 +1221,10 @@
     const EXPECTED_PASS = "savvy";
     const TOPPERS_STORAGE_KEY = "savvy_toppers_data";
     const SOCIAL_STORAGE_KEY = "savvy_social_media_config";
+    const GITHUB_TOKEN_KEY = "savvy_github_sync_token";
+    const GITHUB_REPO = "rk-creater-ctrl/SAVVY-MOTHER-SCHOOL";
+    const GITHUB_FILE_PATH = "data/toppers.json";
+    const GITHUB_BRANCH = "main";
 
     const managerLockOverlay = document.getElementById("managerLockOverlay");
     const managerLockForm = document.getElementById("managerLockForm");
@@ -1237,6 +1281,7 @@
 
     // Initial Default Seed Data
     const DEFAULT_TOPPERS_DATA = {
+      updatedAt: 1766050000000,
       years: ["2024-25"],
       activeYear: "2024-25",
       defaultYear: "2024-25",
@@ -1248,7 +1293,7 @@
           year: "2024-25",
           rank: "Rank 1",
           score: "97.00%",
-          photo: "https://ui-avatars.com/api/?name=Prasant+Mishra&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/PRASANT MISHRA.jpeg"
         },
         {
           id: "t2",
@@ -1257,7 +1302,7 @@
           year: "2024-25",
           rank: "Rank 2",
           score: "96.40%",
-          photo: "https://ui-avatars.com/api/?name=Simaran+Singh&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/SIMRAN SINGH.jpeg"
         },
         {
           id: "t3",
@@ -1266,7 +1311,7 @@
           year: "2024-25",
           rank: "Rank 3",
           score: "94.80%",
-          photo: "https://ui-avatars.com/api/?name=Lavi+Patel&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/LAVI PATEL.jpeg"
         },
         {
           id: "t4",
@@ -1275,7 +1320,7 @@
           year: "2024-25",
           rank: "Rank 4",
           score: "94.40%",
-          photo: "https://ui-avatars.com/api/?name=Deepali+Tiwari&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/DIPALI TIWARI.jpeg"
         },
         {
           id: "t5",
@@ -1380,11 +1425,159 @@
       return JSON.parse(JSON.stringify(DEFAULT_TOPPERS_DATA));
     }
 
-    function saveData(targetData) {
+    function saveData(targetData, markSynced = false) {
+      const obj = targetData || data;
+      if (!markSynced) {
+        obj.updatedAt = Date.now();
+        obj.unsynced = true;
+      } else {
+        obj.unsynced = false;
+      }
       try {
-        localStorage.setItem(TOPPERS_STORAGE_KEY, JSON.stringify(targetData || data));
+        localStorage.setItem(TOPPERS_STORAGE_KEY, JSON.stringify(obj));
       } catch (e) {
         console.error("Failed to save to localStorage", e);
+        showToast("Browser storage full! Please compress/publish via Global Sync.", true);
+      }
+      updateSyncUi();
+    }
+
+    function updateSyncUi() {
+      const badge = document.getElementById("globalSyncBadge");
+      const msg = document.getElementById("globalSyncMsg");
+      if (!badge || !msg) return;
+      const hasToken = Boolean((localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim());
+      if (data && data.unsynced) {
+        badge.style.background = "#fffbeb";
+        badge.style.color = "#b45309";
+        badge.style.borderColor = "#fde68a";
+        badge.innerHTML = '<i class="fa-solid fa-clock"></i> Unpublished Local Changes';
+        msg.textContent = hasToken
+          ? 'Publishing or click "Publish Globally (All Devices)" to push to all devices.'
+          : 'Saved on this device only. Enter your GitHub Sync Key or download toppers.json to sync all devices.';
+      } else {
+        badge.style.background = "#ecfdf5";
+        badge.style.color = "#047857";
+        badge.style.borderColor = "#a7f3d0";
+        badge.innerHTML = '<i class="fa-solid fa-globe"></i> Synced Globally';
+        msg.textContent = hasToken
+          ? "Auto-publishing enabled: edits sync to data/toppers.json across all devices."
+          : "Showing global data/toppers.json. Add your GitHub Sync Key once to publish edits from this device.";
+      }
+    }
+
+    function buildCleanExportPayload() {
+      return {
+        updatedAt: data.updatedAt || Date.now(),
+        years: Array.isArray(data.years) ? data.years : ["2024-25"],
+        activeYear: data.activeYear || "2024-25",
+        defaultYear: data.defaultYear || data.activeYear || "2024-25",
+        students: Array.isArray(data.students) ? data.students : []
+      };
+    }
+
+    async function publishToppersToGitHub(isAuto = false) {
+      const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
+      if (!token) {
+        if (!isAuto) {
+          document.getElementById("syncKeyPanel").style.display = "block";
+          document.getElementById("githubTokenInput")?.focus();
+          showToast("Please paste your GitHub Sync Key first to publish globally.", true);
+        }
+        return false;
+      }
+
+      const btn = document.getElementById("btnPublishGlobal");
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publishing...';
+      }
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+        let sha = "";
+        const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json"
+          }
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha || "";
+        } else if (getRes.status !== 404) {
+          const errJson = await getRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `GitHub read failed (${getRes.status})`);
+        }
+
+        const payloadStr = JSON.stringify(buildCleanExportPayload(), null, 2) + "\n";
+        const contentB64 = btoa(unescape(encodeURIComponent(payloadStr)));
+
+        const putBody = {
+          message: `Update global toppers list (${new Date().toISOString().slice(0, 16)}Z)`,
+          content: contentB64,
+          branch: GITHUB_BRANCH
+        };
+        if (sha) putBody.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(putBody)
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `GitHub publish failed (${putRes.status})`);
+        }
+
+        saveData(data, true);
+        showToast("Published globally! Every device will show this update within ~30 seconds.");
+        return true;
+      } catch (err) {
+        console.error("Global publish error:", err);
+        showToast("Publish error: " + err.message, true);
+        return false;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    async function loadRemoteToppersForAdmin() {
+      try {
+        const res = await fetch("data/toppers.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !Array.isArray(remote.students) || remote.students.length === 0) return;
+
+        const hasUnsyncedLocal =
+          Boolean(data && data.unsynced) &&
+          Number(data.updatedAt || 0) > Number(remote.updatedAt || 0);
+        if (hasUnsyncedLocal) {
+          updateSyncUi();
+          return;
+        }
+
+        const remoteNewer = Number(remote.updatedAt || 0) >= Number(data.updatedAt || 0);
+        const changed = JSON.stringify(remote.students) !== JSON.stringify(data.students);
+        if (remoteNewer || changed) {
+          data = Object.assign({}, remote, { unsynced: false });
+          saveData(data, true);
+          renderYearTabs();
+          renderToppersList();
+        } else {
+          updateSyncUi();
+        }
+      } catch (_err) {
+        updateSyncUi();
       }
     }
 
@@ -1672,6 +1865,9 @@
       saveData();
       renderToppersList();
       resetForm();
+      if ((localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim()) {
+        publishToppersToGitHub(true);
+      }
     });
 
     window.editTopper = function(id) {
@@ -1723,6 +1919,9 @@
         renderToppersList();
         if (editTopperId.value === id) resetForm();
         showToast(`Removed ${student.name}`);
+        if ((localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim()) {
+          publishToppersToGitHub(true);
+        }
       }
     };
 
@@ -2021,11 +2220,55 @@
       }
     });
 
+    // Global Sync Controls
+    const syncKeyPanel = document.getElementById("syncKeyPanel");
+    const githubTokenInput = document.getElementById("githubTokenInput");
+    document.getElementById("btnToggleSyncKey")?.addEventListener("click", () => {
+      if (!syncKeyPanel) return;
+      const isHidden = syncKeyPanel.style.display === "none";
+      syncKeyPanel.style.display = isHidden ? "block" : "none";
+      if (isHidden && githubTokenInput) {
+        githubTokenInput.value = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+      }
+    });
+    document.getElementById("btnSaveSyncKey")?.addEventListener("click", () => {
+      const val = (githubTokenInput?.value || "").trim();
+      if (!val) {
+        showToast("Please paste a valid GitHub token first.", true);
+        return;
+      }
+      localStorage.setItem(GITHUB_TOKEN_KEY, val);
+      syncKeyPanel.style.display = "none";
+      updateSyncUi();
+      showToast("GitHub Sync Key saved privately on this device!");
+    });
+    document.getElementById("btnClearSyncKey")?.addEventListener("click", () => {
+      localStorage.removeItem(GITHUB_TOKEN_KEY);
+      if (githubTokenInput) githubTokenInput.value = "";
+      updateSyncUi();
+      showToast("Cleared GitHub Sync Key from this device.");
+    });
+    document.getElementById("btnPublishGlobal")?.addEventListener("click", () => {
+      publishToppersToGitHub(false);
+    });
+    document.getElementById("btnDownloadGlobalJson")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(buildCleanExportPayload(), null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "toppers.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded toppers.json! Place it in data/toppers.json to update all devices.");
+    });
+
     // Check auth on page load
     checkAuth();
     renderYearTabs();
     renderToppersList();
     renderSocialAdminLists();
+    updateSyncUi();
+    loadRemoteToppersForAdmin();
   </script>
 </body>
 </html>

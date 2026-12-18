@@ -922,6 +922,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const TOPPERS_STORAGE_KEY = "savvy_toppers_data";
 
     const DEFAULT_TOPPERS_DATA = {
+      updatedAt: 1766050000000,
       years: ["2024-25"],
       activeYear: "2024-25",
       defaultYear: "2024-25",
@@ -933,7 +934,7 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "2024-25",
           rank: "Rank 1",
           score: "97.00%",
-          photo: "https://ui-avatars.com/api/?name=Prasant+Mishra&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/PRASANT MISHRA.jpeg"
         },
         {
           id: "t2",
@@ -942,7 +943,7 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "2024-25",
           rank: "Rank 2",
           score: "96.40%",
-          photo: "https://ui-avatars.com/api/?name=Simaran+Singh&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/SIMRAN SINGH.jpeg"
         },
         {
           id: "t3",
@@ -951,7 +952,7 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "2024-25",
           rank: "Rank 3",
           score: "94.80%",
-          photo: "https://ui-avatars.com/api/?name=Lavi+Patel&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/LAVI PATEL.jpeg"
         },
         {
           id: "t4",
@@ -960,7 +961,7 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "2024-25",
           rank: "Rank 4",
           score: "94.40%",
-          photo: "https://ui-avatars.com/api/?name=Deepali+Tiwari&background=a71930&color=fff&size=200&bold=true"
+          photo: "images/gallery/TOPPERS/DIPALI TIWARI.jpeg"
         },
         {
           id: "t5",
@@ -1185,9 +1186,39 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Initial render
+    // Initial render from fast cache/defaults, then sync global data/toppers.json
     renderYearFilter();
     renderTopperCards(selectedYear);
+
+    async function syncGlobalToppers() {
+      try {
+        const res = await fetch("data/toppers.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !Array.isArray(remote.students) || remote.students.length === 0) return;
+
+        const hasUnsyncedLocal =
+          Boolean(toppersData && toppersData.unsynced) &&
+          Number(toppersData.updatedAt || 0) > Number(remote.updatedAt || 0);
+        if (hasUnsyncedLocal) return;
+
+        const remoteNewer = Number(remote.updatedAt || 0) >= Number(toppersData.updatedAt || 0);
+        const studentsChanged = JSON.stringify(remote.students) !== JSON.stringify(toppersData.students);
+        if (remoteNewer || studentsChanged) {
+          toppersData = Object.assign({}, remote, { unsynced: false });
+          try {
+            localStorage.setItem(TOPPERS_STORAGE_KEY, JSON.stringify(toppersData));
+          } catch (_err) {}
+          selectedYear = resolveCurrentYear();
+          renderYearFilter();
+          renderTopperCards(selectedYear);
+        }
+      } catch (_err) {
+        // Offline or local file:// fallback uses local/default data cleanly
+      }
+    }
+
+    syncGlobalToppers();
 
     // Sync in real-time if edited in toppers-manager.html in another tab
     window.addEventListener("storage", (e) => {
