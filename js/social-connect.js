@@ -54,6 +54,57 @@
         tag: "Facebook Reel",
         thumb: "videos/fb-reel-2.jpg"
       }
+    ],
+    instagramPageUrl: "https://www.instagram.com/savvymotherschool2003/",
+    instagramVideos: [
+      {
+        code: "DUF2m_pAhCj",
+        url: "https://www.instagram.com/reel/DUF2m_pAhCj/",
+        thumb: "images/ig-reel-1.jpg",
+        tag: "Republic Day Reel",
+        title: "Republic Day Celebration Highlights",
+        desc: "Memorable 26 January moments, flag hoisting, and patriotic spirit at Savvy Mother International School, Rewa."
+      },
+      {
+        code: "DMJwQ3HCY_V",
+        url: "https://www.instagram.com/reel/DMJwQ3HCY_V/",
+        thumb: "images/gallery/VAN MAHOTSAV/WhatsApp Image 2026-12-05 at 8.21.18 AM.jpeg",
+        tag: "Green Campus Reel",
+        title: "Tree Plantation & Eco Drive",
+        desc: "Students and teachers planting saplings and nurturing environmental stewardship across campus."
+      },
+      {
+        code: "DID1xa7C3Sr",
+        url: "https://www.instagram.com/reel/DID1xa7C3Sr/",
+        thumb: "images/ig-reel-3.jpg",
+        tag: "Campus Highlight",
+        title: "Savvy Mother Campus Moments",
+        desc: "Special highlights and school celebration memories shared on our official Instagram handle."
+      },
+      {
+        code: "DGcbsRCyqxJ",
+        url: "https://www.instagram.com/reel/DGcbsRCyqxJ/",
+        thumb: "images/ig-reel-4.jpg",
+        tag: "Robotics Innovation",
+        title: "Walkie-Talkie Robot & Student Milestone",
+        desc: "Our young innovators proudly demonstrating their custom-built Walkie-Talkie Robot in Rewa."
+      },
+      {
+        code: "DFzzQ9aSgUU",
+        url: "https://www.instagram.com/reel/DFzzQ9aSgUU/",
+        thumb: "images/ig-reel-5.jpg",
+        tag: "Data Science & STEM",
+        title: "Hands-On Robotics Lab Session",
+        desc: "Students collaborating to assemble wheeled robotics kits and explore future-ready engineering."
+      },
+      {
+        code: "DFUtpWzhFCS",
+        url: "https://www.instagram.com/reel/DFUtpWzhFCS/",
+        thumb: "images/ig-reel-6.jpg",
+        tag: "Annual Function",
+        title: "Annual Function Stage Moments",
+        desc: "Energy, teamwork, and behind-the-scenes excitement leading into our grand Annual Function."
+      }
     ]
   };
 
@@ -851,12 +902,128 @@
 
     renderFacebookSlider();
 
+    // 3. Initialize Instagram Reels Slider
+    const igTrack = document.getElementById("igCarouselTrack");
+    const igFollowBtn = document.getElementById("igFollowBtn");
+
+    function buildInstagramReelCard(entry, idx, containerTrack) {
+      const code = entry.code || "";
+      const reelUrl = entry.url || ("https://www.instagram.com/reel/" + code + "/");
+      const title = entry.title || ("Savvy Mother Instagram Reel #" + (idx + 1));
+      const desc = entry.desc || "Click Play to watch this Instagram Reel directly inside the website.";
+      const tag = entry.tag || "Instagram Reel";
+      const thumb = entry.thumb || "images/datascience-slider.jpg";
+
+      const card = createEl("article", "video-slide-card");
+      const media = createEl("div", "video-media-box fb-video-box");
+
+      function renderCover() {
+        media.innerHTML = "";
+        const img = createEl("img", "video-thumb-img");
+        img.src = thumb;
+        img.alt = title;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const pill = createEl("span", "video-slot-pill", tag);
+        const overlay = createEl("div", "video-thumb-overlay");
+        overlay.style.cursor = "pointer";
+        const playBtn = createEl("button", "video-play-trigger ig-btn");
+        playBtn.type = "button";
+        playBtn.setAttribute("aria-label", "Play " + title + " on website");
+        playBtn.innerHTML = '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
+
+        playBtn.addEventListener("click", startInlineInstagram);
+        overlay.addEventListener("click", (e) => {
+          if (e.target !== playBtn) startInlineInstagram();
+        });
+
+        overlay.appendChild(playBtn);
+        media.appendChild(img);
+        media.appendChild(pill);
+        media.appendChild(overlay);
+      }
+
+      function startInlineInstagram() {
+        containerTrack.querySelectorAll("iframe[data-ig-inline]").forEach((activeEl) => {
+          if (typeof activeEl._restoreCover === "function") {
+            activeEl._restoreCover();
+          } else {
+            activeEl.remove();
+          }
+        });
+        media.innerHTML = "";
+        const iframe = document.createElement("iframe");
+        iframe.setAttribute("data-ig-inline", "true");
+        iframe._restoreCover = renderCover;
+        iframe.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+        iframe.title = title;
+        iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        media.appendChild(iframe);
+      }
+
+      renderCover();
+
+      const body = createEl("div", "video-card-body");
+      const meta = createEl("div", "video-card-meta");
+      meta.appendChild(createEl("span", "", "@savvymotherschool2003"));
+      meta.appendChild(createEl("span", "", tag));
+
+      body.appendChild(meta);
+      body.appendChild(createEl("h3", "", title));
+      body.appendChild(createEl("p", "", desc));
+
+      const footer = createEl("div", "video-card-footer");
+      const playLinkBtn = createEl("button", "video-watch-link");
+      playLinkBtn.type = "button";
+      playLinkBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i> Play Here';
+      playLinkBtn.addEventListener("click", startInlineInstagram);
+      footer.appendChild(playLinkBtn);
+
+      const ext = createEl("a", "video-watch-link");
+      ext.href = reelUrl;
+      ext.target = "_blank";
+      ext.rel = "noopener noreferrer";
+      ext.innerHTML = 'Open on Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+      footer.appendChild(ext);
+
+      body.appendChild(footer);
+      card.appendChild(media);
+      card.appendChild(body);
+      return card;
+    }
+
+    const igCarousel = new VideoCarousel({
+      trackId: "igCarouselTrack",
+      viewportId: "igCarouselViewport",
+      prevBtnId: "igPrevBtn",
+      nextBtnId: "igNextBtn",
+      dotsId: "igCarouselDots"
+    });
+
+    function renderInstagramSlider() {
+      if (!igTrack) return;
+      igTrack.innerHTML = "";
+      if (igFollowBtn && cfg.instagramPageUrl) {
+        igFollowBtn.href = cfg.instagramPageUrl;
+      }
+      const list = Array.isArray(cfg.instagramVideos) ? cfg.instagramVideos : [];
+      list.forEach((entry, idx) => {
+        igTrack.appendChild(buildInstagramReelCard(entry, idx, igTrack));
+      });
+      igCarousel.refresh(true);
+    }
+
+    renderInstagramSlider();
+
     // Sync in real time when edited inside toppers-manager.html portal
     window.addEventListener("storage", (e) => {
       if (e.key === SOCIAL_STORAGE_KEY) {
         cfg = loadEffectiveSocialConfig();
         renderYouTubeSlider();
         renderFacebookSlider();
+        renderInstagramSlider();
       }
     });
   });

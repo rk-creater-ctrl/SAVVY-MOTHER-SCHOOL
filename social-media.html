@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="images/logo-web.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=51.0">
+  <link rel="stylesheet" href="css/style.css?v=52.0">
 
   <!-- SEO_META_START -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -82,6 +82,7 @@
           <a href="academics/middle.html">Middle School (Class 6th – 8th)</a>
           <a href="academics/secondary.html">Secondary School (Class 9th &amp; 10th)</a>
           <a href="academics/senior-secondary.html">Senior Secondary (Class 11th &amp; 12th)</a>
+          <a href="academics/data-science-robotics.html">Data Science &amp; Robotics</a>
         </div>
       </div>
 
@@ -321,7 +322,7 @@
             <i class="fa-brands fa-facebook"></i> Facebook Videos Slider
           </a>
           <a href="#instagram-connect" class="social-jump-pill ig">
-            <i class="fa-brands fa-instagram"></i> Instagram @savvymotherschool2003
+            <i class="fa-brands fa-instagram"></i> Instagram Reels Slider
           </a>
         </div>
       </div>
@@ -395,44 +396,37 @@
       </div>
     </section>
 
-    <!-- 3RD SECTION: OFFICIAL INSTAGRAM -->
+    <!-- 3RD SLIDER: INSTAGRAM REELS SLIDER -->
     <section class="social-slider-section instagram-band" id="instagram-connect">
       <div class="container">
         <div class="social-section-head reveal">
           <div class="social-section-brand">
             <span class="social-platform-badge ig">
-              <i class="fa-brands fa-instagram"></i> Official Instagram Profile
+              <i class="fa-brands fa-instagram"></i> Official Instagram Reels
             </span>
-            <h2>Instagram Reels &amp; Stories</h2>
-            <p>Follow <strong>@savvymotherschool2003</strong> for vibrant campus stories, festival reels, classroom highlights, and student achievements in Rewa.</p>
+            <h2>Instagram Reels Slider</h2>
+            <p>Watch campus celebrations, student robotics showcases, plantation drives, and annual highlights from <strong>@savvymotherschool2003</strong>.</p>
           </div>
 
           <div class="social-head-actions">
-            <a href="https://www.instagram.com/savvymotherschool2003/" target="_blank" rel="noopener noreferrer" class="social-follow-btn ig">
+            <a id="igFollowBtn" href="https://www.instagram.com/savvymotherschool2003/" target="_blank" rel="noopener noreferrer" class="social-follow-btn ig">
               <i class="fa-brands fa-instagram"></i> Follow @savvymotherschool2003
             </a>
+            <div class="social-arrow-group" aria-label="Instagram slider controls">
+              <button type="button" class="social-slider-btn" id="igPrevBtn" aria-label="Previous Instagram slide">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" class="social-slider-btn" id="igNextBtn" aria-label="Next Instagram slide">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-          <a href="https://www.instagram.com/savvymotherschool2003/" target="_blank" rel="noopener noreferrer" class="social-hub-card" style="background: #ffffff; border-color: rgba(221, 42, 123, 0.22);">
-            <span class="social-hub-icon ig"><i class="fa-brands fa-instagram"></i></span>
-            <strong>@savvymotherschool2003</strong>
-            <span>Tap to open our official Instagram page for school reels, celebration updates, and daily campus moments.</span>
-          </a>
-
-          <a href="https://www.instagram.com/savvymotherschool2003/" target="_blank" rel="noopener noreferrer" class="social-hub-card" style="background: #ffffff; border-color: rgba(221, 42, 123, 0.22);">
-            <span class="social-hub-icon ig"><i class="fa-solid fa-clapperboard"></i></span>
-            <strong>Campus Reels &amp; Events</strong>
-            <span>Watch Independence Day, Republic Day, Yoga Day, Kathak, and cultural festival reels directly on Instagram.</span>
-          </a>
-
-          <a href="https://www.instagram.com/savvymotherschool2003/" target="_blank" rel="noopener noreferrer" class="social-hub-card" style="background: #ffffff; border-color: rgba(221, 42, 123, 0.22);">
-            <span class="social-hub-icon ig"><i class="fa-solid fa-graduation-cap"></i></span>
-            <strong>Student Achievements</strong>
-            <span>Celebrate board toppers, Science Exhibition innovators, Abacus champions, and co-curricular stars.</span>
-          </a>
+        <div class="video-carousel-viewport" id="igCarouselViewport">
+          <div class="video-carousel-track" id="igCarouselTrack"></div>
         </div>
+        <div class="video-carousel-dots" id="igCarouselDots" aria-label="Instagram slider pagination"></div>
       </div>
     </section>
 
@@ -732,7 +726,7 @@
   </footer>
 
   <script defer src="js/script.js?v=47.0"></script>
-  <script defer src="js/social-connect.js?v=49.0"></script>
+  <script defer src="js/social-connect.js?v=50.0"></script>
 
   <!-- Floating Contact & Social Actions -->
   <aside class="floating-actions" aria-label="Quick contact and social channels">

@@ -543,6 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Middle School (Classes VI-VIII)", desc: "Foundational STEM, Data Science & AI intro, languages and arts", url: root + "academics/middle.html", badge: "Academics", class: "badge-academics" },
     { title: "Secondary School (Classes IX-X)", desc: "MP Board & NCERT excellence, laboratories, coding and Olympiads", url: root + "academics/secondary.html", badge: "Academics", class: "badge-academics" },
     { title: "Senior Secondary (Classes XI-XII)", desc: "Science, Commerce & Humanities streams with NEET/JEE and career support", url: root + "academics/senior-secondary.html", badge: "Academics", class: "badge-academics" },
+    { title: "Data Science & Robotics Lab", desc: "First in Rewa AI, coding foundations and hands-on student robotics showcase", url: root + "academics/data-science-robotics.html", badge: "Academics", class: "badge-academics" },
     { title: "Campus Facilities & Labs", desc: "Brain Science Lab, Data Science Studio, sports arena, library and GPS buses", url: root + "facilities.html", badge: "Facilities", class: "badge-facilities" },
     { title: "School Transport Support & Safety", desc: "Approved routes, supervision, guidelines, parent FAQs and helpline +91 9425621360", url: root + "transport.html", badge: "Transport", class: "badge-facilities" },
     { title: "All Events & Annual Calendar", desc: "Celebration directory, cultural festivals and annual activity calendar", url: root + "events.html", badge: "Events", class: "badge-events" },

@@ -366,6 +366,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/data-science-robotics.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/datascience-slider.jpg</image:loc>
+      <image:title>Data Science &amp; Robotics Lab</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/calendar.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>

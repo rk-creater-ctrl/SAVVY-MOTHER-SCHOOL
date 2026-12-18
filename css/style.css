@@ -9610,6 +9610,25 @@ html.visited-session .preloader,
   box-shadow: 0 8px 20px rgba(221, 42, 123, 0.26);
 }
 
+.video-play-trigger.ig-btn {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  color: #ffffff;
+}
+
+.ds-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .ds-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .social-section-brand h2 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(28px, 3.2vw, 38px);
