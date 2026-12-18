@@ -371,6 +371,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/DATASCIENCE.jpg</image:loc>
+      <image:title>Data Science &amp; Robotics Stage Showcase</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/datascience-slider.jpg</image:loc>
       <image:title>Data Science &amp; Robotics Lab</image:title>
     </image:image>
