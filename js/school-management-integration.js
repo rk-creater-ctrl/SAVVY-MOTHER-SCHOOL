@@ -73,9 +73,7 @@
     document.head.appendChild(style);
   }
 
-  // 2. Inject Portal Login links into Navigation
-  
-  // 2b. Inject Toppers Manager Icon Button into Navigation alongside ERP Button (Icon only - No text)
+  // 2. Inject Toppers Manager Icon Button into Navigation if legacy .nav-portal-btn exists
   function initNavToppersButton() {
     const portalBtns = document.querySelectorAll(".nav-portal-btn:not(.nav-toppers-icon-btn)");
     portalBtns.forEach((btn) => {
@@ -105,41 +103,6 @@
       } else {
         btn.parentNode.insertBefore(trophyBtn, btn.nextSibling);
       }
-    });
-  }
-
-  function initNavLoginLinks() {
-    const portalMenus = document.querySelectorAll(
-      ".portal-dropdown-menu, .nav-portal-dropdown .nav-dropdown-menu, .nav-parent-dropdown"
-    );
-
-    portalMenus.forEach((menu) => {
-      if (menu.querySelector(".erp-portal-actions")) return;
-
-      const divider = document.createElement("div");
-      divider.className = "erp-nav-divider";
-      menu.appendChild(divider);
-
-      const actionWrap = document.createElement("div");
-      actionWrap.className = "erp-portal-actions";
-
-      const staffLink = document.createElement("a");
-      staffLink.className = "erp-portal-link";
-      staffLink.href = LOGIN_URL;
-      staffLink.target = "_blank";
-      staffLink.rel = "noopener noreferrer";
-      staffLink.innerHTML = `<i class="fa-solid fa-lock"></i> Admin / Staff Login`;
-
-      const studentLink = document.createElement("a");
-      studentLink.className = "erp-portal-link secondary";
-      studentLink.href = LOGIN_URL;
-      studentLink.target = "_blank";
-      studentLink.rel = "noopener noreferrer";
-      studentLink.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> Student & Parent Portal`;
-
-      actionWrap.appendChild(staffLink);
-      actionWrap.appendChild(studentLink);
-      menu.appendChild(actionWrap);
     });
   }
 
@@ -415,7 +378,6 @@
   // Initialize all connections on DOM ready
   function init() {
     injectStyles();
-    initNavLoginLinks();
     initNavToppersButton();
     initAdmissionForm();
     initInquiryForm();
