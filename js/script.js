@@ -756,6 +756,14 @@ document.addEventListener("DOMContentLoaded", () => {
         openSearch();
       });
     });
+
+    // Support ?q= URL queries for Google Sitelinks SearchAction
+    try {
+      const urlQuery = new URLSearchParams(window.location.search).get("q");
+      if (urlQuery && urlQuery.trim()) {
+        openSearch(urlQuery.trim());
+      }
+    } catch (_err) {}
   }
 
   initSearchModal();
