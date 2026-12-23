@@ -9228,7 +9228,7 @@ html.visited-session .preloader,
 
 /* Dropdown Menus */
 .nav-dropdown-menu {
-  min-width: 280px !important;
+  min-width: 280px;
   max-height: calc(100vh - 104px);
   overflow-y: auto;
   border-radius: 16px !important;
@@ -10259,9 +10259,10 @@ body:not(.inner-page) .header:not(.scrolled) .nav-dropdown.has-active > .nav-dro
 }
 
 /* Life at School 3-Column Mega Dropdown */
+.nav-dropdown-menu.nav-dropdown-life,
 .nav-dropdown-life {
-  min-width: 780px;
-  max-width: min(860px, 92vw);
+  min-width: min(780px, 92vw) !important;
+  max-width: min(860px, 92vw) !important;
   max-height: calc(100vh - 104px);
   overflow-y: auto;
   padding: 14px !important;
