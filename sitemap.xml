@@ -217,12 +217,22 @@
   </url>
   <url>
     <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/director.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/DIRECTOR.jpg</image:loc>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/DIRECTOR.jpeg</image:loc>
       <image:title>Managing Director&#x27;s Message</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/assistant-managing-director.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/images/assistant_DIRECTOR.jpeg</image:loc>
+      <image:title>Assistant Managing Director&#x27;s Message</image:title>
     </image:image>
   </url>
   <url>
