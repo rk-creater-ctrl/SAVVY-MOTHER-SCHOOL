@@ -1287,6 +1287,135 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* =========================================================
+     GOOGLE 5-STAR REVIEWS AUTO-SLIDER (SYNCED VIA GITHUB ACTION)
+  ========================================================= */
+  const reviewsTrack = document.getElementById("reviewsTrack");
+  const reviewsWrapper = document.getElementById("reviewsWrapper");
+  const reviewsPrev = document.getElementById("reviewsPrev");
+  const reviewsNext = document.getElementById("reviewsNext");
+  const googleReviewsBadge = document.getElementById("googleReviewsBadge");
+
+  if (reviewsTrack && reviewsWrapper) {
+    let reviewManualOffset = 0;
+
+    function escapeReviewHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderReviewCards(rawReviews) {
+      const fiveStarOnly = (Array.isArray(rawReviews) ? rawReviews : []).filter(
+        (r) => Number(r && r.rating) === 5 && (r.text || "").trim().length > 0
+      );
+      if (fiveStarOnly.length === 0) return;
+
+      const buildCardHtml = (rev) => {
+        const author = escapeReviewHtml(rev.author || "Parent Reviewer");
+        const role = escapeReviewHtml(rev.role || "Verified 5-Star Google Review");
+        const text = escapeReviewHtml(rev.text);
+        return `
+          <div class="testimonial-card">
+            <div class="testimonial-card-body">
+              <div class="testimonial-card-header">
+                <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
+              </div>
+              <p class="testimonial-card-quote">&ldquo;${text}&rdquo;</p>
+            </div>
+            <div class="testimonial-author-banner">
+              <div class="testimonial-author-name">${author}</div>
+              <div class="testimonial-author-role">${role}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      const repeatCount = fiveStarOnly.length < 5 ? 4 : 2;
+      let html = "";
+      for (let i = 0; i < repeatCount; i++) {
+        html += fiveStarOnly.map(buildCardHtml).join("");
+      }
+      reviewsTrack.innerHTML = html;
+      reviewsTrack.style.transform = "none";
+      reviewsTrack.style.animation = "";
+      reviewManualOffset = 0;
+    }
+
+    // Duplicate static fallback cards initially for seamless continuous marquee
+    const initialStaticCards = reviewsTrack.innerHTML;
+    if (initialStaticCards.trim()) {
+      reviewsTrack.innerHTML = initialStaticCards + initialStaticCards + initialStaticCards;
+    }
+
+    // Fetch live 5-star reviews synced by GitHub Action into data/google-reviews.json
+    fetch("data/google-reviews.json?t=" + Date.now(), { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (googleReviewsBadge && data.overallRating) {
+          const countTxt = data.totalReviewCount ? ` (${data.totalReviewCount}+ Google Reviews)` : "";
+          googleReviewsBadge.innerHTML = `<i class="fa-brands fa-google" style="color:#a71935;"></i> <span class="g-stars">★★★★★</span> <span>${Number(data.overallRating).toFixed(1)}${countTxt} &bull; 5-Star Highlights</span>`;
+          if (data.placeUrl) googleReviewsBadge.href = data.placeUrl;
+        }
+        if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+          renderReviewCards(data.reviews);
+        }
+      })
+      .catch(() => {
+        // Fallback static 5-star reviews remain displayed smoothly
+      });
+
+    reviewsWrapper.addEventListener("mouseenter", () => {
+      reviewsTrack.style.animationPlayState = "paused";
+    });
+    reviewsWrapper.addEventListener("mouseleave", () => {
+      reviewsTrack.style.animationPlayState = "running";
+    });
+    reviewsWrapper.addEventListener("touchstart", () => {
+      reviewsTrack.style.animationPlayState = "paused";
+    }, { passive: true });
+    reviewsWrapper.addEventListener("touchend", () => {
+      reviewsTrack.style.animationPlayState = "running";
+    }, { passive: true });
+
+    if (reviewsPrev && reviewsNext) {
+      const getReviewStep = () => {
+        const card = reviewsTrack.querySelector(".testimonial-card");
+        return card ? (card.offsetWidth + (window.innerWidth <= 640 ? 16 : 24)) : 384;
+      };
+
+      reviewsPrev.addEventListener("click", () => {
+        reviewsTrack.style.animation = "none";
+        reviewManualOffset += getReviewStep();
+        if (reviewManualOffset > 0) {
+          reviewManualOffset = -(reviewsTrack.scrollWidth / 2);
+        }
+        reviewsTrack.style.transform = `translate3d(${reviewManualOffset}px, 0, 0)`;
+        reviewsTrack.style.transition = "transform 0.4s ease";
+      });
+
+      reviewsNext.addEventListener("click", () => {
+        reviewsTrack.style.animation = "none";
+        reviewManualOffset -= getReviewStep();
+        if (Math.abs(reviewManualOffset) >= (reviewsTrack.scrollWidth / 2)) {
+          reviewManualOffset = 0;
+        }
+        reviewsTrack.style.transform = `translate3d(${reviewManualOffset}px, 0, 0)`;
+        reviewsTrack.style.transition = "transform 0.4s ease";
+      });
+    }
+  }
+
   
   /* =========================================================
      TOPPERS PASSWORD AUTH MODAL & NAVBAR ICON BUTTON

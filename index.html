@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="images/logo-web.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=54.0">
+  <link rel="stylesheet" href="css/style.css?v=56.0">
   <script>
     if (sessionStorage.getItem('smis_visited')) {
       document.documentElement.classList.add('visited-session');
@@ -2149,15 +2149,24 @@
               Parent Testimonials
             </h2>
 
+            <a id="googleReviewsBadge" href="https://www.google.com/maps/search/?api=1&query=Savvy+Mother+International+School+-Best+%26+Top+School+in+Rewa+%7C+Data+Science+School" target="_blank" rel="noopener noreferrer" class="google-rating-pill">
+              <i class="fa-brands fa-google" style="color:#a71935;"></i>
+              <span class="g-stars">★★★★★</span>
+              <span>4.4 (176+ Google Reviews) &bull; 5-Star Highlights</span>
+            </a>
+
           </div>
 
-          <p class="section-description">
-            Real experiences and feedback from parents of Savvy Mother International School.
-          </p>
+          <div class="topper-slider-controls">
+            <span class="topper-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> 5-Star Reviews &bull; Hover to pause</span>
+            <button class="slider-nav-btn prev" id="reviewsPrev" type="button" aria-label="Previous review"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-nav-btn next" id="reviewsNext" type="button" aria-label="Next review"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
 
         </div>
 
-        <div class="testimonial-grid reveal">
+        <div class="reviews-slider-wrapper reveal" id="reviewsWrapper">
+          <div class="reviews-slider-track" id="reviewsTrack">
 
           <!-- Card 1 -->
           <div class="testimonial-card">
@@ -2228,6 +2237,7 @@
             </div>
           </div>
 
+          </div>
         </div>
 
       </div>
@@ -2530,7 +2540,7 @@
   </footer>
 
   <script defer src="js/school-management-integration.js?v=48.0"></script>
-  <script defer src="js/script.js?v=48.0"></script>
+  <script defer src="js/script.js?v=49.0"></script>
 
     <!-- Floating Contact & Social Actions -->
   <aside class="floating-actions" aria-label="Quick contact and social channels">

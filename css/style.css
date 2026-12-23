@@ -2114,7 +2114,120 @@ html.visited-session .preloader,
 }
 
 .testimonials .section-head {
-    margin-bottom: 32px !important;
+    margin-bottom: 24px !important;
+    align-items: flex-end;
+}
+
+.testimonials .topper-slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.testimonials .topper-scroll-hint {
+    color: #5d5558;
+    font-size: 13px;
+}
+
+.testimonials .slider-nav-btn {
+    background: #ffffff;
+    border: 1.5px solid rgba(74, 20, 32, 0.16);
+    color: #a71935;
+    box-shadow: 0 4px 12px rgba(36, 33, 36, 0.06);
+}
+
+.testimonials .slider-nav-btn:hover {
+    background: #a71935;
+    color: #ffffff;
+    border-color: #a71935;
+}
+
+.google-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(74, 20, 32, 0.12);
+    box-shadow: 0 6px 16px rgba(36, 33, 36, 0.05);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.google-rating-pill:hover {
+    transform: translateY(-1px);
+    border-color: rgba(167, 25, 53, 0.35);
+}
+
+.google-rating-pill .g-stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
+
+.reviews-slider-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 22px;
+}
+
+.reviews-slider-wrapper::before,
+.reviews-slider-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 64px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.reviews-slider-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--light-bg), transparent);
+}
+
+.reviews-slider-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--light-bg), transparent);
+}
+
+.reviews-slider-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: topperMarqueeRTL 46s linear infinite;
+    will-change: transform;
+    padding: 8px 10px;
+}
+
+.reviews-slider-wrapper:hover .reviews-slider-track {
+    animation-play-state: paused;
+}
+
+.reviews-slider-track .testimonial-card {
+    width: 360px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .reviews-slider-wrapper::before,
+    .reviews-slider-wrapper::after {
+        width: 24px;
+    }
+    .reviews-slider-track {
+        gap: 16px;
+        animation-duration: 38s;
+    }
+    .reviews-slider-track .testimonial-card {
+        width: 300px;
+    }
 }
 
 .testimonial-grid {
@@ -10456,7 +10569,8 @@ body:not(.inner-page) .header:not(.scrolled) .nav-dropdown.has-active > .nav-dro
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .topper-slider-track {
+  .topper-slider-track,
+  .reviews-slider-track {
     animation: none !important;
   }
 }

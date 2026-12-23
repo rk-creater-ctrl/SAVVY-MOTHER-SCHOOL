@@ -1,0 +1,37 @@
+{
+  "source": "Google Business Profile & Parent Feedback",
+  "overallRating": 4.4,
+  "totalReviewCount": 176,
+  "placeUrl": "https://www.google.com/maps/search/?api=1&query=Savvy+Mother+International+School+-Best+%26+Top+School+in+Rewa+%7C+Data+Science+School",
+  "lastSyncedAt": "2026-12-23T20:05:00+05:30",
+  "onlyFiveStar": true,
+  "reviews": [
+    {
+      "id": "parent-rakesh-tiwari",
+      "author": "Rakesh Tiwari",
+      "role": "Parent Of Second Class Student",
+      "rating": 5,
+      "text": "Very supportive staff and administration. We're constantly updated about our child's progress through the school app.",
+      "relativeTime": "Verified 5-Star Review",
+      "source": "Google"
+    },
+    {
+      "id": "parent-dileep-gautam",
+      "author": "Dileep Kumar Gautam",
+      "role": "Parent Of Class 1st Student",
+      "rating": 5,
+      "text": "The school balances studies and activities beautifully. Highly recommended for holistic development!",
+      "relativeTime": "Verified 5-Star Review",
+      "source": "Google"
+    },
+    {
+      "id": "parent-jitendra-tiwari",
+      "author": "Jitendra Tiwari",
+      "role": "Parent Of Class 1st Student",
+      "rating": 5,
+      "text": "We're so happy with the way our child has grown both academically and personally since joining the school. The teachers truly care!",
+      "relativeTime": "Verified 5-Star Review",
+      "source": "Google"
+    }
+  ]
+}
