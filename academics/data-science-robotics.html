@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="../images/logo-web.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=54.0">
+  <link rel="stylesheet" href="../css/style.css?v=55.0">
 
   <!-- SEO_META_START -->
   <meta name="keywords" content="School with Data Science and AI in Rewa, School with Modern Technology in Rewa, Best School with Computer Education in Rewa, Savvy Mother School Robotics, Savvy Mother International School Rewa">
@@ -356,14 +356,15 @@
         <div class="ds-video-grid reveal">
           <!-- Video 1: DGcbsRCyqxJ -->
           <article class="video-slide-card">
-            <div class="video-media-box fb-video-box" data-ig-reel="DGcbsRCyqxJ">
-              <img src="../images/ig-reel-4.jpg" alt="Savvy Mother students operating custom Walkie-Talkie Robot" class="video-thumb-img" loading="lazy" decoding="async">
-              <span class="video-slot-pill">Robotics Milestone</span>
-              <div class="video-thumb-overlay" style="cursor:pointer;">
-                <button type="button" class="video-play-trigger ig-btn" aria-label="Play Walkie-Talkie Robot reel">
-                  <i class="fa-solid fa-play" style="margin-left:3px;"></i>
-                </button>
-              </div>
+            <div class="video-media-box ig-reel-media-box">
+              <iframe
+                data-ig-inline="true"
+                src="https://www.instagram.com/reel/DGcbsRCyqxJ/embed/"
+                title="Walkie-Talkie Robot &amp; Student Innovation"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
             </div>
             <div class="video-card-body">
               <div class="video-card-meta">
@@ -373,9 +374,9 @@
               <h3>Walkie-Talkie Robot &amp; Student Innovation</h3>
               <p>Celebrating our budding innovators demonstrating their custom-wired wireless Walkie-Talkie Robot on campus.</p>
               <div class="video-card-footer">
-                <button type="button" class="video-watch-link ig-inline-play-btn" data-ig-reel="DGcbsRCyqxJ">
-                  <i class="fa-solid fa-circle-play"></i> Play Here
-                </button>
+                <span class="video-watch-link" style="cursor:default; opacity:0.85;">
+                  <i class="fa-solid fa-circle-play"></i> Ready to Play
+                </span>
                 <a href="https://www.instagram.com/reel/DGcbsRCyqxJ/" target="_blank" rel="noopener noreferrer" class="video-watch-link">
                   Open on Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -385,14 +386,15 @@
 
           <!-- Video 2: DFzzQ9aSgUU -->
           <article class="video-slide-card">
-            <div class="video-media-box fb-video-box" data-ig-reel="DFzzQ9aSgUU">
-              <img src="../images/ig-reel-5.jpg" alt="Savvy Mother students assembling robotics and coding hardware" class="video-thumb-img" loading="lazy" decoding="async">
-              <span class="video-slot-pill">Hands-On STEM Lab</span>
-              <div class="video-thumb-overlay" style="cursor:pointer;">
-                <button type="button" class="video-play-trigger ig-btn" aria-label="Play Robotics Lab Activity reel">
-                  <i class="fa-solid fa-play" style="margin-left:3px;"></i>
-                </button>
-              </div>
+            <div class="video-media-box ig-reel-media-box">
+              <iframe
+                data-ig-inline="true"
+                src="https://www.instagram.com/reel/DFzzQ9aSgUU/embed/"
+                title="Robotics Assembly &amp; STEM Workshop"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
             </div>
             <div class="video-card-body">
               <div class="video-card-meta">
@@ -402,9 +404,9 @@
               <h3>Robotics Assembly &amp; STEM Workshop</h3>
               <p>Students collaborate step-by-step on wheeled robotics hardware, mechanical assembly, and logical problem solving.</p>
               <div class="video-card-footer">
-                <button type="button" class="video-watch-link ig-inline-play-btn" data-ig-reel="DFzzQ9aSgUU">
-                  <i class="fa-solid fa-circle-play"></i> Play Here
-                </button>
+                <span class="video-watch-link" style="cursor:default; opacity:0.85;">
+                  <i class="fa-solid fa-circle-play"></i> Ready to Play
+                </span>
                 <a href="https://www.instagram.com/reel/DFzzQ9aSgUU/" target="_blank" rel="noopener noreferrer" class="video-watch-link">
                   Open on Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -499,30 +501,6 @@
       </div>
     </section>
   </main>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".video-media-box[data-ig-reel]").forEach((box) => {
-        const code = box.getAttribute("data-ig-reel");
-        const startEmbed = () => {
-          document.querySelectorAll("iframe[data-ig-inline]").forEach((el) => el.remove());
-          box.innerHTML = "";
-          const iframe = document.createElement("iframe");
-          iframe.setAttribute("data-ig-inline", "true");
-          iframe.src = "https://www.instagram.com/reel/" + code + "/embed/";
-          iframe.title = "Instagram Reel " + code;
-          iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
-          iframe.allowFullscreen = true;
-          box.appendChild(iframe);
-        };
-        const overlay = box.querySelector(".video-thumb-overlay");
-        if (overlay) overlay.addEventListener("click", startEmbed);
-        const card = box.closest(".video-slide-card");
-        const playBtn = card && card.querySelector(".ig-inline-play-btn");
-        if (playBtn) playBtn.addEventListener("click", startEmbed);
-      });
-    });
-  </script>
 
 <footer class="site-footer">
     

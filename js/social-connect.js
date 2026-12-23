@@ -906,64 +906,25 @@
     const igTrack = document.getElementById("igCarouselTrack");
     const igFollowBtn = document.getElementById("igFollowBtn");
 
-    function buildInstagramReelCard(entry, idx, containerTrack) {
+    function buildInstagramReelCard(entry, idx) {
       const code = entry.code || "";
       const reelUrl = entry.url || ("https://www.instagram.com/reel/" + code + "/");
       const title = entry.title || ("Savvy Mother Instagram Reel #" + (idx + 1));
-      const desc = entry.desc || "Click Play to watch this Instagram Reel directly inside the website.";
+      const desc = entry.desc || "Click Play directly on the reel to watch inside the website.";
       const tag = entry.tag || "Instagram Reel";
-      const thumb = entry.thumb || "images/datascience-slider.jpg";
 
       const card = createEl("article", "video-slide-card");
-      const media = createEl("div", "video-media-box fb-video-box");
+      const media = createEl("div", "video-media-box ig-reel-media-box");
 
-      function renderCover() {
-        media.innerHTML = "";
-        const img = createEl("img", "video-thumb-img");
-        img.src = thumb;
-        img.alt = title;
-        img.loading = "lazy";
-        img.decoding = "async";
-
-        const pill = createEl("span", "video-slot-pill", tag);
-        const overlay = createEl("div", "video-thumb-overlay");
-        overlay.style.cursor = "pointer";
-        const playBtn = createEl("button", "video-play-trigger ig-btn");
-        playBtn.type = "button";
-        playBtn.setAttribute("aria-label", "Play " + title + " on website");
-        playBtn.innerHTML = '<i class="fa-solid fa-play" style="margin-left:3px;"></i>';
-
-        playBtn.addEventListener("click", startInlineInstagram);
-        overlay.addEventListener("click", (e) => {
-          if (e.target !== playBtn) startInlineInstagram();
-        });
-
-        overlay.appendChild(playBtn);
-        media.appendChild(img);
-        media.appendChild(pill);
-        media.appendChild(overlay);
-      }
-
-      function startInlineInstagram() {
-        containerTrack.querySelectorAll("iframe[data-ig-inline]").forEach((activeEl) => {
-          if (typeof activeEl._restoreCover === "function") {
-            activeEl._restoreCover();
-          } else {
-            activeEl.remove();
-          }
-        });
-        media.innerHTML = "";
-        const iframe = document.createElement("iframe");
-        iframe.setAttribute("data-ig-inline", "true");
-        iframe._restoreCover = renderCover;
-        iframe.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
-        iframe.title = title;
-        iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
-        iframe.allowFullscreen = true;
-        media.appendChild(iframe);
-      }
-
-      renderCover();
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("data-ig-inline", "true");
+      iframe.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+      iframe.title = title;
+      iframe.loading = "lazy";
+      iframe.setAttribute("scrolling", "no");
+      iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      media.appendChild(iframe);
 
       const body = createEl("div", "video-card-body");
       const meta = createEl("div", "video-card-meta");
@@ -975,11 +936,11 @@
       body.appendChild(createEl("p", "", desc));
 
       const footer = createEl("div", "video-card-footer");
-      const playLinkBtn = createEl("button", "video-watch-link");
-      playLinkBtn.type = "button";
-      playLinkBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i> Play Here';
-      playLinkBtn.addEventListener("click", startInlineInstagram);
-      footer.appendChild(playLinkBtn);
+      const hint = createEl("span", "video-watch-link");
+      hint.style.cursor = "default";
+      hint.style.opacity = "0.85";
+      hint.innerHTML = '<i class="fa-solid fa-circle-play"></i> Ready to Play';
+      footer.appendChild(hint);
 
       const ext = createEl("a", "video-watch-link");
       ext.href = reelUrl;
@@ -1010,7 +971,7 @@
       }
       const list = Array.isArray(cfg.instagramVideos) ? cfg.instagramVideos : [];
       list.forEach((entry, idx) => {
-        igTrack.appendChild(buildInstagramReelCard(entry, idx, igTrack));
+        igTrack.appendChild(buildInstagramReelCard(entry, idx));
       });
       igCarousel.refresh(true);
     }
