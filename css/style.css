@@ -4535,6 +4535,20 @@ html.visited-session .preloader,
     color: #ffffff;
 }
 
+/* Facebook Floating Button - Official Brand Blue */
+.floating-facebook {
+    background: linear-gradient(135deg, #1877f2 0%, #0f56b3 100%);
+    box-shadow: 0 8px 22px rgba(24, 119, 242, 0.42);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.floating-facebook:hover {
+    transform: translateY(-3px) scale(1.08);
+    background: linear-gradient(135deg, #2b85f7 0%, #1565c8 100%);
+    box-shadow: 0 12px 28px rgba(24, 119, 242, 0.62);
+    color: #ffffff;
+}
+
 
 /* Tooltip that slides out on hover */
 .floating-tooltip {
