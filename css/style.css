@@ -2200,9 +2200,10 @@ html.visited-session .preloader,
 
 .reviews-slider-track {
     display: flex;
+    align-items: stretch;
     gap: 24px;
     width: max-content;
-    animation: topperMarqueeRTL 46s linear infinite;
+    animation: topperMarqueeRTL 96s linear infinite;
     will-change: transform;
     padding: 8px 10px;
 }
@@ -2213,7 +2214,20 @@ html.visited-session .preloader,
 
 .reviews-slider-track .testimonial-card {
     width: 360px;
+    height: 315px;
     flex-shrink: 0;
+}
+
+.reviews-slider-track .testimonial-card-body {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.reviews-slider-track .testimonial-card-quote {
+    overflow-y: auto;
+    padding-right: 6px;
+    font-size: 14.5px;
+    line-height: 1.6;
 }
 
 @media (max-width: 640px) {
@@ -2223,10 +2237,11 @@ html.visited-session .preloader,
     }
     .reviews-slider-track {
         gap: 16px;
-        animation-duration: 38s;
+        animation-duration: 72s;
     }
     .reviews-slider-track .testimonial-card {
         width: 300px;
+        height: 300px;
     }
 }
 

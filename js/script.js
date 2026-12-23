@@ -1348,6 +1348,7 @@ document.addEventListener("DOMContentLoaded", () => {
       reviewsTrack.innerHTML = html;
       reviewsTrack.style.transform = "none";
       reviewsTrack.style.animation = "";
+      reviewsTrack.style.animationDuration = Math.max(42, fiveStarOnly.length * 4.5) + "s";
       reviewManualOffset = 0;
     }
 
