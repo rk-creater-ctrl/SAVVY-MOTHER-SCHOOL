@@ -9228,6 +9228,9 @@ html.visited-session .preloader,
 
 /* Dropdown Menus */
 .nav-dropdown-menu {
+  min-width: 280px !important;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
   border-radius: 16px !important;
   padding: 10px !important;
   background: rgba(255, 255, 255, 0.98) !important;
@@ -10560,5 +10563,191 @@ body:not(.inner-page) .header:not(.scrolled) .nav-dropdown.has-active > .nav-dro
 @media (max-width: 760px) {
   .why-compact-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   AEO / GEO STRUCTURED ANSWER BLOCKS & ACADEMIC FAQ GRIDS
+========================================================= */
+.aeo-answer-box {
+  background: linear-gradient(135deg, #fffdf9 0%, #fff5e5 100%);
+  border: 1px solid rgba(167, 25, 53, 0.14);
+  border-left: 4px solid var(--red);
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 12px 32px rgba(74, 20, 32, 0.06);
+}
+
+.aeo-answer-box h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  color: var(--black);
+  margin: 6px 0 12px;
+}
+
+.aeo-answer-box p {
+  color: #3f383d;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+
+.aeo-quick-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.aeo-fact-pill {
+  background: #ffffff;
+  border: 1px solid rgba(74, 20, 32, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.aeo-fact-pill strong {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.aeo-fact-pill span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.4;
+}
+
+.aeo-matrix-wrap {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(74, 20, 32, 0.12);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(36, 33, 36, 0.05);
+}
+
+.aeo-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14.5px;
+}
+
+.aeo-matrix-table thead th {
+  background: #4a1420;
+  color: #fff5e5;
+  font-weight: 700;
+  padding: 14px 18px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.aeo-matrix-table tbody td {
+  padding: 14px 18px;
+  border-top: 1px solid rgba(74, 20, 32, 0.08);
+  color: #363135;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.aeo-matrix-table tbody tr:nth-child(even) {
+  background: #faf8f5;
+}
+
+.aeo-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.aeo-faq-card {
+  background: #ffffff;
+  border: 1px solid rgba(74, 20, 32, 0.1);
+  border-top: 3px solid var(--red);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 26px rgba(36, 33, 36, 0.05);
+}
+
+.aeo-faq-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  color: var(--black);
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.aeo-faq-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4a4347;
+  margin: 0;
+}
+
+.academic-pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.academic-pillar-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(74, 20, 32, 0.12);
+  border-radius: 20px;
+  color: var(--black);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(36, 33, 36, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.academic-pillar-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+  box-shadow: 0 16px 34px rgba(167, 25, 53, 0.12);
+}
+
+.academic-pillar-link .pillar-tag {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--red);
+}
+
+.academic-pillar-link h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.academic-pillar-link p {
+  font-size: 13.5px;
+  color: #554f52;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.academic-pillar-link .pillar-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+@media (max-width: 640px) {
+  .aeo-answer-box {
+    padding: 20px 18px;
   }
 }

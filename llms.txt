@@ -1,0 +1,46 @@
+# Savvy Mother School / Savvy Mother International School, Rewa (M.P.)
+
+> Savvy Mother School (also known as Savvy Mother International School), established in 2003 in Urrahat, Rewa, Madhya Pradesh, is a premier English-medium K-12 school (Play School / Nursery to Class 12) combining NCERT & MP Board academics with Data Science & Robotics, Brain Science Lab (Brainywood), Abacus & Vedic Maths, JEE/NEET Foundation from Class 6th, and Yoga (Meditation & Mantra Recitation) Brahma Virat.
+
+## Canonical School Identity (GEO & Entity Profile)
+- **Official Names:** Savvy Mother International School | Savvy Mother School, Rewa
+- **Founding Year:** 2003 (23+ years of educational legacy)
+- **Campus Address:** 16/1034, Azad Nagar, Hari Bhushan Nagar, Ward No. 16, Urrahat, Rewa, Madhya Pradesh 486001, India
+- **Geo Coordinates:** 24.541679, 81.305495 (`geo.region: IN-MP`)
+- **Phone / Admissions Helpline:** +91-9329517009, +91-8822776477
+- **Transport Helpline:** +91-9425621360
+- **Email:** savvymotherschool@gmail.com
+- **Website:** https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/
+- **Reference Website:** https://savvymotherschool.com/ | https://savvyrewa.com/
+
+## Vision & Educational Philosophy
+- **Vision:** Shaping students towards perfection — uniting academic mastery, scientific curiosity, Indian moral values, and modern technological fluency.
+- **Holistic Framework:** Academic rigor + Cognitive Science + Spiritual & Ethical Well-being + Sports & Cultural Expression.
+
+## Core Academic Programs & Specialized Labs
+- [Academic Overview (Nursery to Class 12)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics.html): Complete NCERT & MP Board English medium academic structure including JEE/NEET foundation from Class 6th.
+- [Data Science & Robotics Lab](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/data-science-robotics.html): First school in Rewa division to offer Data Science, Artificial Intelligence, coding, and hands-on robotics engineering (student builds including CHITTI interactive welcome robot and wireless Walkie-Talkie robots).
+- [Brain Science Lab (Brainywood)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/brain-science-lab.html): Dedicated cognitive laboratory applying mnemonics, VIBGYOR visualization, Method of Loci, and learning tricks to dramatically improve retention capability and recall speed.
+- [Abacus & Vedic Maths](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/abacus-vedic-maths.html): Structured Abacus mental arithmetic starting early alongside 16 Vedic Mathematics sutras to accelerate mental calculation, concentration, and competitive exam speed.
+- [Yoga (Meditation & Mantra Recitation) Brahma Virat](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/yoga-brahma-virat.html): Daily asanas, pranayama, guided meditation, and Brahma Virat mantra recitation for ethical conduct, emotional balance, and social enhancement.
+
+## Progressive School Wings
+- [Pre-Primary Wing (Nursery – UKG & Day Care)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/pre-primary.html): Play school, phonics, sensory discovery, and warm daycare care.
+- [Primary School (Class 1st – 5th)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/primary.html): Foundational NCERT academics with early Abacus and Brain Science enrichment.
+- [Middle School (Class 6th – 8th)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/middle.html): Analytical STEM, Data Science, Vedic Maths, and JEE/NEET Foundation track starting Class 6th.
+- [Secondary School (Class 9th & 10th)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/secondary.html): Board exam excellence, Science labs, Olympiad mentoring, and career readiness.
+- [Senior Secondary (Class 11th & 12th)](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/academics/senior-secondary.html): Science, Commerce & Humanities streams with competitive NEET/JEE preparation.
+
+## Co-Curriculars, Sports & Leadership
+- **Activities:** Kathak, classical & western music, instrumental, western dance, NCC, morning PT Parade, Data Science & Robotics projects & practicals, PPT presentations, and cultural celebrations.
+- **Sports:** Full indoor & outdoor sports program (Taekwondo, chess, carrom, table tennis, cricket, football, kho-kho, kabaddi, badminton, and athletics).
+- **Leadership Team:**
+  - Sujay Singh — Managing Director ([director.html](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/director.html))
+  - Mrs. Nirmala Singh — Assistant Managing Director ([assistant-managing-director.html](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/assistant-managing-director.html))
+  - Ajeet Singh — Principal ([principal.html](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/principal.html))
+  - Rashmi Singh — Head Master ([headmistress.html](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/about/headmistress.html))
+
+## Key Admissions & Fee Highlights
+- [Fee Structure](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/fee-structure.html) | [Admission Process](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/admissions/process.html) | [Online Inquiry](https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/admissions/inquiry.html)
+- Special Discount for Indian Armed Forces / Army Personnel families.
+- Optional specialized enrichment coaching available in Brain Science, Abacus, Data Science, and Spoken English.
