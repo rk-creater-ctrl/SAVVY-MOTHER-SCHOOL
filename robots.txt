@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /toppers-manager.html
 
-Sitemap: https://rk-creater-ctrl.github.io/SAVVY-MOTHER-SCHOOL/sitemap.xml
+Sitemap: https://school.savvyrewa.com/sitemap.xml
