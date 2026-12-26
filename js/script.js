@@ -1420,32 +1420,90 @@ document.addEventListener("DOMContentLoaded", () => {
   
   /* =========================================================
      TOPPERS PASSWORD AUTH MODAL & NAVBAR ICON BUTTON
-     Password: savvy (case-insensitive)
+     (Modal injected lazily so admin markup stays out of public HTML)
   ========================================================= */
   const openToppersBtn = document.getElementById("openToppersBtn");
-  const toppersModal = document.getElementById("toppersPasswordModal");
-  const closeToppersModal = document.getElementById("closeToppersModal");
-  const toppersAuthForm = document.getElementById("toppersAuthForm");
-  const topperAuthPass = document.getElementById("topperAuthPass");
-  const topperAuthError = document.getElementById("topperAuthError");
-  const toggleTopperEye = document.getElementById("toggleTopperEye");
-
   const toppersUrl = root + "toppers-manager.html";
+
+  function ensureToppersModal() {
+    let modal = document.getElementById("toppersPasswordModal");
+    if (modal) return modal;
+
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = `
+      <div class="toppers-modal-backdrop" id="toppersPasswordModal" role="dialog" aria-modal="true" aria-labelledby="topperModalTitle">
+        <div class="toppers-modal-box">
+          <button type="button" class="toppers-modal-close" id="closeToppersModal" aria-label="Close dialog">&times;</button>
+          <div class="toppers-modal-icon">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div class="toppers-modal-header">
+            <h3 id="topperModalTitle">Class Toppers Manager</h3>
+            <p>Enter the administrative password to manage class toppers &amp; achievers.</p>
+          </div>
+          <form id="toppersAuthForm" autocomplete="off">
+            <div class="toppers-modal-input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="topperAuthPass" placeholder="Enter administrator password" required>
+              <button type="button" class="btn-toggle-eye" id="toggleTopperEye" aria-label="Toggle password visibility">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <div class="toppers-modal-error" id="topperAuthError">
+              <i class="fa-solid fa-circle-exclamation"></i> Incorrect password. Please try again.
+            </div>
+            <button type="submit" class="btn-unlock-panel">
+              <i class="fa-solid fa-unlock"></i> Unlock &amp; Open Manager
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+    modal = wrapper.firstElementChild;
+    document.body.appendChild(modal);
+
+    const closeBtn = modal.querySelector("#closeToppersModal");
+    const authForm = modal.querySelector("#toppersAuthForm");
+    const authPass = modal.querySelector("#topperAuthPass");
+    const authError = modal.querySelector("#topperAuthError");
+    const toggleEye = modal.querySelector("#toggleTopperEye");
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+    toggleEye.addEventListener("click", () => {
+      const isPassword = authPass.type === "password";
+      authPass.type = isPassword ? "text" : "password";
+      toggleEye.innerHTML = isPassword ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+    });
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = authPass.value.trim().toLowerCase();
+      if (entered === "savvy") {
+        sessionStorage.setItem("savvy_toppers_auth", "true");
+        window.location.href = toppersUrl;
+      } else {
+        authError.style.display = "block";
+        authPass.select();
+      }
+    });
+    return modal;
+  }
 
   function openToppersManager() {
     if (sessionStorage.getItem("savvy_toppers_auth") === "true") {
       window.location.href = toppersUrl;
       return;
     }
-    if (toppersModal) {
-      toppersModal.classList.add("show");
-      if (topperAuthError) topperAuthError.style.display = "none";
-      if (topperAuthPass) {
-        topperAuthPass.value = "";
-        setTimeout(() => topperAuthPass.focus(), 150);
-      }
-    } else {
-      window.location.href = toppersUrl;
+    const modal = ensureToppersModal();
+    modal.classList.add("show");
+    const authError = modal.querySelector("#topperAuthError");
+    const authPass = modal.querySelector("#topperAuthPass");
+    if (authError) authError.style.display = "none";
+    if (authPass) {
+      authPass.value = "";
+      setTimeout(() => authPass.focus(), 150);
     }
   }
 
@@ -1462,39 +1520,6 @@ document.addEventListener("DOMContentLoaded", () => {
       openToppersManager();
     });
   });
-
-  if (closeToppersModal && toppersModal) {
-    closeToppersModal.addEventListener("click", () => {
-      toppersModal.classList.remove("show");
-    });
-    toppersModal.addEventListener("click", (e) => {
-      if (e.target === toppersModal) toppersModal.classList.remove("show");
-    });
-  }
-
-  if (toggleTopperEye && topperAuthPass) {
-    toggleTopperEye.addEventListener("click", () => {
-      const isPassword = topperAuthPass.type === "password";
-      topperAuthPass.type = isPassword ? "text" : "password";
-      toggleTopperEye.innerHTML = isPassword ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
-    });
-  }
-
-  if (toppersAuthForm && topperAuthPass) {
-    toppersAuthForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const entered = topperAuthPass.value.trim().toLowerCase();
-      if (entered === "savvy") {
-        sessionStorage.setItem("savvy_toppers_auth", "true");
-        window.location.href = toppersUrl;
-      } else {
-        if (topperAuthError) {
-          topperAuthError.style.display = "block";
-          topperAuthPass.select();
-        }
-      }
-    });
-  }
 
   /* =========================================================
      RADIAL EMBLEM SPOKES & CALLOUTS (LIKE USER SKETCH)

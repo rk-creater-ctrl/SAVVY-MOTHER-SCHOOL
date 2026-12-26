@@ -618,6 +618,69 @@ html.visited-session .preloader,
     letter-spacing: 0.22em;
 }
 
+.hero-seo-h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.campus-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.campus-video-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(167, 25, 53, 0.12);
+    box-shadow: 0 14px 36px rgba(36, 33, 36, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.campus-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #14090d;
+}
+
+.campus-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.campus-video-caption {
+    padding: 16px 18px 18px;
+}
+
+.campus-video-caption h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: var(--dark);
+}
+
+.campus-video-caption p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #5a5256;
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .campus-video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .hero-title {
     font-family: var(--font-heading);
     font-size: clamp(46px, 5.4vw, 86px);
