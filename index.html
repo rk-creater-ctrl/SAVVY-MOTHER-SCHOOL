@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="images/logo-web.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=60.0">
+  <link rel="stylesheet" href="css/style.css?v=61.0">
   <script>
     if (sessionStorage.getItem('smis_visited')) {
       document.documentElement.classList.add('visited-session');
@@ -1399,18 +1399,76 @@
               For Every Stage.
             </h2>
 
+            <p class="section-description" style="margin-top: 10px;">
+              From flagship innovation labs — Data Science, Brain Science, Abacus &amp; Yoga — to every stage from Nursery to Class 12th.
+            </p>
+
           </div>
 
-          <p class="section-description">
-            From early discovery to senior secondary preparation,
-            every stage has a clear purpose.
-          </p>
+          <div class="topper-slider-controls">
+            <span class="topper-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Auto-Scrolling Programs &bull; Hover to pause</span>
+            <button class="slider-nav-btn prev" id="programsPrev" type="button" aria-label="Previous academic program"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-nav-btn next" id="programsNext" type="button" aria-label="Next academic program"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
 
         </div>
 
-        <div class="programs">
+        <div class="programs-slider-wrapper reveal" id="programsWrapper">
+          <div class="programs" id="programsTrack">
 
-          <a href="academics/pre-primary.html" class="program reveal">
+          <a href="academics/data-science-robotics.html" class="program">
+            <img
+              src="images/webp/data-science-robotics-lab.webp"
+              alt="Data Science and Robotics Lab hands-on STEM and AI learning at Savvy Mother"
+             decoding="async" loading="lazy">
+            <div class="program-content">
+              <h3>Data Science &amp; Robotics</h3>
+              <p>
+                AI literacy, hands-on robotics kits, coding foundations, automation projects and 21st-century STEM skills.
+              </p>
+            </div>
+          </a>
+
+          <a href="academics/brain-science-lab.html" class="program">
+            <img
+              src="images/webp/brain-science-lab-memory-training.webp"
+              alt="Brain Science Lab mnemonic retention and concentration training"
+             decoding="async" loading="lazy">
+            <div class="program-content">
+              <h3>Brain Science Lab</h3>
+              <p>
+                Brainywood mnemonic techniques enhancing retaining capability, fast learning tricks and exam recall.
+              </p>
+            </div>
+          </a>
+
+          <a href="academics/abacus-vedic-maths.html" class="program">
+            <img
+              src="images/webp/abacus-vedic-maths-learning.webp"
+              alt="Abacus and Vedic Maths mental calculation session"
+             decoding="async" loading="lazy">
+            <div class="program-content">
+              <h3>Abacus &amp; Vedic Maths</h3>
+              <p>
+                Rapid mental arithmetic, bead visualization, 16 Vedic sutras and sharp whole-brain calculation speed.
+              </p>
+            </div>
+          </a>
+
+          <a href="academics/yoga-brahma-virat.html" class="program">
+            <img
+              src="images/webp/yoga-meditation-rewa.webp"
+              alt="Yoga meditation and mantra recitation Brahma Virat morning practice"
+             decoding="async" loading="lazy">
+            <div class="program-content">
+              <h3>Yoga &amp; Brahma Virat</h3>
+              <p>
+                Daily yoga, meditation, mantra recitation and ethical values building calm, balanced and confident learners.
+              </p>
+            </div>
+          </a>
+
+          <a href="academics/pre-primary.html" class="program">
             <img
               src="images/webp/kindergarten-learning-session.webp"
               alt="Pre-primary kindergarten LKG learners during joyful classroom recitation"
@@ -1423,7 +1481,7 @@
             </div>
           </a>
 
-          <a href="academics/primary.html" class="program reveal">
+          <a href="academics/primary.html" class="program">
             <img
               src="images/webp/primary-school-interactive-class.webp"
               alt="Primary School learners participating in interactive EVS theme classroom activity"
@@ -1436,7 +1494,7 @@
             </div>
           </a>
 
-          <a href="academics/middle.html" class="program reveal">
+          <a href="academics/middle.html" class="program">
             <img
               src="images/webp/science-exhibition-projects.webp"
               alt="Middle School 3D Science Exhibition ecosystem model"
@@ -1444,12 +1502,12 @@
             <div class="program-content">
               <h3>Middle School (Class 6th - 8th)</h3>
               <p>
-                Subject depth, science labs, hands-on robotics, Abacus calculations and growing analytical confidence.
+                Subject depth, science labs, hands-on robotics, JEE/NEET foundation and analytical confidence.
               </p>
             </div>
           </a>
 
-          <a href="academics/secondary.html" class="program reveal">
+          <a href="academics/secondary.html" class="program">
             <img
               src="images/webp/science-practical-laboratory.webp"
               alt="Secondary school science laboratory and microscope research"
@@ -1462,7 +1520,7 @@
             </div>
           </a>
 
-          <a href="academics/senior-secondary.html" class="program reveal">
+          <a href="academics/senior-secondary.html" class="program">
             <img
               src="images/webp/senior-students-board-preparation.webp"
               alt="Senior secondary scholars gathered at formal school assembly hall"
@@ -1475,6 +1533,7 @@
             </div>
           </a>
 
+          </div>
         </div>
 
       </div>
@@ -2338,7 +2397,7 @@
   </footer>
 
   <script defer src="js/school-management-integration.js?v=48.0"></script>
-  <script defer src="js/script.js?v=51.0"></script>
+  <script defer src="js/script.js?v=52.0"></script>
 
     <!-- Floating Contact & Social Actions -->
   <aside class="floating-actions" aria-label="Quick contact and social channels">

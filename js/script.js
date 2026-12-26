@@ -1417,6 +1417,64 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* =========================================================
+     ACADEMICS PROGRAMS CONTINUOUS MARQUEE SLIDER
+  ========================================================= */
+  const programsTrack = document.getElementById("programsTrack");
+  const programsWrapper = document.getElementById("programsWrapper");
+  const programsPrev = document.getElementById("programsPrev");
+  const programsNext = document.getElementById("programsNext");
+
+  if (programsTrack && programsWrapper) {
+    let programsManualOffset = 0;
+
+    // Duplicate unique HTML program cards dynamically for seamless continuous loop
+    const initialProgramCards = programsTrack.innerHTML;
+    if (initialProgramCards.trim()) {
+      programsTrack.innerHTML = initialProgramCards + initialProgramCards;
+    }
+
+    programsWrapper.addEventListener("mouseenter", () => {
+      programsTrack.style.animationPlayState = "paused";
+    });
+    programsWrapper.addEventListener("mouseleave", () => {
+      programsTrack.style.animationPlayState = "running";
+    });
+    programsWrapper.addEventListener("touchstart", () => {
+      programsTrack.style.animationPlayState = "paused";
+    }, { passive: true });
+    programsWrapper.addEventListener("touchend", () => {
+      programsTrack.style.animationPlayState = "running";
+    }, { passive: true });
+
+    if (programsPrev && programsNext) {
+      const getProgramStep = () => {
+        const card = programsTrack.querySelector(".program");
+        return card ? (card.offsetWidth + (window.innerWidth <= 640 ? 16 : 22)) : 322;
+      };
+
+      programsPrev.addEventListener("click", () => {
+        programsTrack.style.animation = "none";
+        programsManualOffset += getProgramStep();
+        if (programsManualOffset > 0) {
+          programsManualOffset = -(programsTrack.scrollWidth / 2);
+        }
+        programsTrack.style.transform = `translate3d(${programsManualOffset}px, 0, 0)`;
+        programsTrack.style.transition = "transform 0.4s ease";
+      });
+
+      programsNext.addEventListener("click", () => {
+        programsTrack.style.animation = "none";
+        programsManualOffset -= getProgramStep();
+        if (Math.abs(programsManualOffset) >= (programsTrack.scrollWidth / 2)) {
+          programsManualOffset = 0;
+        }
+        programsTrack.style.transform = `translate3d(${programsManualOffset}px, 0, 0)`;
+        programsTrack.style.transition = "transform 0.4s ease";
+      });
+    }
+  }
+
   
   /* =========================================================
      TOPPERS PASSWORD AUTH MODAL & NAVBAR ICON BUTTON
