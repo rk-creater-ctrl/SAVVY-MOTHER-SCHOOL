@@ -522,7 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const root = isSubfolder ? '../' : '';
 
   const siteSearchIndex = [
-    { title: "Home Page", desc: "Welcome to Savvy Mother International School, Rewa", url: root + "index.html", badge: "General", class: "badge-general" },
+    { title: "Home Page", desc: "Welcome to Savvy Mother International School, Rewa", url: (root || "./"), badge: "General", class: "badge-general" },
     { title: "Fee Structure & Transport Estimator", desc: "Grade-wise fee table, installments, bus fee calculator and payment options", url: root + "fee-structure.html", badge: "Fees", class: "badge-admissions" },
     { title: "Online Admission Application Form", desc: "Apply online for Nursery to Class XII for Academic Session 2026-27", url: root + "admission-form.html", badge: "Admissions", class: "badge-admissions" },
     { title: "Admission Process & Guidelines", desc: "Step-by-step admission timeline, registration, counseling and documentation", url: root + "admissions/process.html", badge: "Admissions", class: "badge-admissions" },
